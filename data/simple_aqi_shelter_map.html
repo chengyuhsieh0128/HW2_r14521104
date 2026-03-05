@@ -1,0 +1,4114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_a8f960833ffbb30c3af6b2ba9e39859a {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+    <div style="position: fixed; 
+                bottom: 50px; left: 50px; width: 250px; height: 120px; 
+                background-color: white; border:2px solid grey; z-index:9999; 
+                font-size:14px; padding: 10px">
+    <h4>統計資訊</h4>
+    <b>避難所總數:</b> 5888<br>
+    <b>高風險:</b> 0<br>
+    <b>警告:</b> 108<br>
+    <b>中等:</b> 4030<br>
+    <b>低風險:</b> 1750
+    </div>
+    
+    
+            <div class="folium-map" id="map_a8f960833ffbb30c3af6b2ba9e39859a" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_a8f960833ffbb30c3af6b2ba9e39859a = L.map(
+                "map_a8f960833ffbb30c3af6b2ba9e39859a",
+                {
+                    center: [23.8, 120.9],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 7,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_0ffee0dcfeb8d0269c03fea26a61a529 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_0ffee0dcfeb8d0269c03fea26a61a529.addTo(map_a8f960833ffbb30c3af6b2ba9e39859a);
+        
+    
+            var feature_group_c8a01a44151dcfe59b391608b5d45123 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_76861961910298a2b90235305d861a54 = L.circleMarker(
+                [25.1, 121.7],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 2}
+            ).addTo(feature_group_c8a01a44151dcfe59b391608b5d45123);
+        
+    
+        var popup_033cd0be17b7a313f32bbdedc139b4be = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c6ba22e0dfcc4695b3d5a5ac08d688e6 = $(`<div id="html_c6ba22e0dfcc4695b3d5a5ac08d688e6" style="width: 100.0%; height: 100.0%;"><b>基隆</b><br>AQI: 45<br>狀態: 良好</div>`)[0];
+                popup_033cd0be17b7a313f32bbdedc139b4be.setContent(html_c6ba22e0dfcc4695b3d5a5ac08d688e6);
+            
+        
+
+        circle_marker_76861961910298a2b90235305d861a54.bindPopup(popup_033cd0be17b7a313f32bbdedc139b4be)
+        ;
+
+        
+    
+    
+            var circle_marker_d00d2c76622f67aa5696f954dfbf53b5 = L.circleMarker(
+                [25.0, 121.5],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 2}
+            ).addTo(feature_group_c8a01a44151dcfe59b391608b5d45123);
+        
+    
+        var popup_714595a8dd949bbf5b11d2af6f6bea0b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4ef0f08bdb03f9e1d469542cafdf2a0d = $(`<div id="html_4ef0f08bdb03f9e1d469542cafdf2a0d" style="width: 100.0%; height: 100.0%;"><b>台北</b><br>AQI: 55<br>狀態: 普通</div>`)[0];
+                popup_714595a8dd949bbf5b11d2af6f6bea0b.setContent(html_4ef0f08bdb03f9e1d469542cafdf2a0d);
+            
+        
+
+        circle_marker_d00d2c76622f67aa5696f954dfbf53b5.bindPopup(popup_714595a8dd949bbf5b11d2af6f6bea0b)
+        ;
+
+        
+    
+    
+            var circle_marker_fc24b5d5767aff4e551c9f2c6af7b0de = L.circleMarker(
+                [25.0, 121.4],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 2}
+            ).addTo(feature_group_c8a01a44151dcfe59b391608b5d45123);
+        
+    
+        var popup_3ffaa196dc27758b6b8f9bdbe17737c6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2dd180ef5d6c90a851b594cdb0cf5370 = $(`<div id="html_2dd180ef5d6c90a851b594cdb0cf5370" style="width: 100.0%; height: 100.0%;"><b>新北</b><br>AQI: 62<br>狀態: 普通</div>`)[0];
+                popup_3ffaa196dc27758b6b8f9bdbe17737c6.setContent(html_2dd180ef5d6c90a851b594cdb0cf5370);
+            
+        
+
+        circle_marker_fc24b5d5767aff4e551c9f2c6af7b0de.bindPopup(popup_3ffaa196dc27758b6b8f9bdbe17737c6)
+        ;
+
+        
+    
+    
+            var circle_marker_3c5545edc93b9396d6b81f2608f14a82 = L.circleMarker(
+                [24.9, 121.3],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 2}
+            ).addTo(feature_group_c8a01a44151dcfe59b391608b5d45123);
+        
+    
+        var popup_14e8703e9614ff98fd5abafd565fcd2b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_297561dd0bf8345167a760ddd955b998 = $(`<div id="html_297561dd0bf8345167a760ddd955b998" style="width: 100.0%; height: 100.0%;"><b>桃園</b><br>AQI: 48<br>狀態: 良好</div>`)[0];
+                popup_14e8703e9614ff98fd5abafd565fcd2b.setContent(html_297561dd0bf8345167a760ddd955b998);
+            
+        
+
+        circle_marker_3c5545edc93b9396d6b81f2608f14a82.bindPopup(popup_14e8703e9614ff98fd5abafd565fcd2b)
+        ;
+
+        
+    
+    
+            var circle_marker_ad1c8d20297a9b44bda03c84a5885660 = L.circleMarker(
+                [24.8, 120.9],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 2}
+            ).addTo(feature_group_c8a01a44151dcfe59b391608b5d45123);
+        
+    
+        var popup_323f3e7092b6143f621347843df310a2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7742c3b904815c1cb8dd43bcab5d1a19 = $(`<div id="html_7742c3b904815c1cb8dd43bcab5d1a19" style="width: 100.0%; height: 100.0%;"><b>新竹</b><br>AQI: 38<br>狀態: 良好</div>`)[0];
+                popup_323f3e7092b6143f621347843df310a2.setContent(html_7742c3b904815c1cb8dd43bcab5d1a19);
+            
+        
+
+        circle_marker_ad1c8d20297a9b44bda03c84a5885660.bindPopup(popup_323f3e7092b6143f621347843df310a2)
+        ;
+
+        
+    
+    
+            var circle_marker_820d1bebb460230bf70fdda1e4c6093f = L.circleMarker(
+                [24.1, 120.6],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 2}
+            ).addTo(feature_group_c8a01a44151dcfe59b391608b5d45123);
+        
+    
+        var popup_66f3065aed639ba845636e8a736696bc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_45650009d20194861c277b58dbd1e181 = $(`<div id="html_45650009d20194861c277b58dbd1e181" style="width: 100.0%; height: 100.0%;"><b>台中</b><br>AQI: 72<br>狀態: 普通</div>`)[0];
+                popup_66f3065aed639ba845636e8a736696bc.setContent(html_45650009d20194861c277b58dbd1e181);
+            
+        
+
+        circle_marker_820d1bebb460230bf70fdda1e4c6093f.bindPopup(popup_66f3065aed639ba845636e8a736696bc)
+        ;
+
+        
+    
+    
+            var circle_marker_d825104ed6efff47a7e1a3da3f9b103e = L.circleMarker(
+                [22.6, 120.3],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 2}
+            ).addTo(feature_group_c8a01a44151dcfe59b391608b5d45123);
+        
+    
+        var popup_b98510b2437d27c6982ab81aa81b4e5d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e55713c2990fc47b55fb624759ee1be2 = $(`<div id="html_e55713c2990fc47b55fb624759ee1be2" style="width: 100.0%; height: 100.0%;"><b>高雄</b><br>AQI: 78<br>狀態: 普通</div>`)[0];
+                popup_b98510b2437d27c6982ab81aa81b4e5d.setContent(html_e55713c2990fc47b55fb624759ee1be2);
+            
+        
+
+        circle_marker_d825104ed6efff47a7e1a3da3f9b103e.bindPopup(popup_b98510b2437d27c6982ab81aa81b4e5d)
+        ;
+
+        
+    
+    
+            feature_group_c8a01a44151dcfe59b391608b5d45123.addTo(map_a8f960833ffbb30c3af6b2ba9e39859a);
+        
+    
+            var feature_group_15d2f1f56728a1d3c77e17b5dc259f34 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_0847d23dd645ee012c1f0c6558e543dd = L.marker(
+                [24.386, 121.073],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_0cc4633d99d2286daad0a7f9e769b8e8 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_15e5ff0ff72e8251d949fbee38b68a82 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d82cf6bba79d6ec79577a18a5e70bb26 = $(`<div id="html_d82cf6bba79d6ec79577a18a5e70bb26" style="width: 100.0%; height: 100.0%;">         <b>五峰活動中心</b><br>         類型: indoor<br>         最近測站: 新竹<br>         測站AQI: 38<br>         距離: 49.2 km<br>         風險等級: Low Risk         </div>`)[0];
+                popup_15e5ff0ff72e8251d949fbee38b68a82.setContent(html_d82cf6bba79d6ec79577a18a5e70bb26);
+            
+        
+
+        marker_0847d23dd645ee012c1f0c6558e543dd.bindPopup(popup_15e5ff0ff72e8251d949fbee38b68a82)
+        ;
+
+        
+    
+    
+                marker_0847d23dd645ee012c1f0c6558e543dd.setIcon(icon_0cc4633d99d2286daad0a7f9e769b8e8);
+            
+    
+            var marker_16e538b56b3ff95db61aab639639e318 = L.marker(
+                [24.6725, 121.0561],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_5c568a41c7b8f5c55b381e5cb0aad1bf = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_fb66ae4d31289957d5491bc3b5127fed = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a8fc20c0ec4fc1417f4b773887adb97e = $(`<div id="html_a8fc20c0ec4fc1417f4b773887adb97e" style="width: 100.0%; height: 100.0%;">         <b>南坑村集會所暨南外社區活動中心</b><br>         類型: indoor<br>         最近測站: 新竹<br>         測站AQI: 38<br>         距離: 21.2 km<br>         風險等級: Low Risk         </div>`)[0];
+                popup_fb66ae4d31289957d5491bc3b5127fed.setContent(html_a8fc20c0ec4fc1417f4b773887adb97e);
+            
+        
+
+        marker_16e538b56b3ff95db61aab639639e318.bindPopup(popup_fb66ae4d31289957d5491bc3b5127fed)
+        ;
+
+        
+    
+    
+                marker_16e538b56b3ff95db61aab639639e318.setIcon(icon_5c568a41c7b8f5c55b381e5cb0aad1bf);
+            
+    
+            var marker_464946e4b096b0df689899028eb737d9 = L.marker(
+                [24.98, 119.47],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_bc0539628dee205d175b669feaaeacc0 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0ca45a248b1f0cfb398f709bfb213f63 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1faf36c86c2126a5cbeeb024baaa4f34 = $(`<div id="html_1faf36c86c2126a5cbeeb024baaa4f34" style="width: 100.0%; height: 100.0%;">         <b>烏坵鄉小坵村活動中心</b><br>         類型: indoor<br>         最近測站: 新竹<br>         測站AQI: 38<br>         距離: 145.6 km<br>         風險等級: Low Risk         </div>`)[0];
+                popup_0ca45a248b1f0cfb398f709bfb213f63.setContent(html_1faf36c86c2126a5cbeeb024baaa4f34);
+            
+        
+
+        marker_464946e4b096b0df689899028eb737d9.bindPopup(popup_0ca45a248b1f0cfb398f709bfb213f63)
+        ;
+
+        
+    
+    
+                marker_464946e4b096b0df689899028eb737d9.setIcon(icon_bc0539628dee205d175b669feaaeacc0);
+            
+    
+            var marker_2df838d3c75b52026585be5dd39295db = L.marker(
+                [24.988739, 119.453178],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_5f21682f4bf9f5ee0781d7312452d41d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "question-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0cf29d0aac979f80d977bb9d40fe6b81 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6ab60638ac914b38dc0dc826225333b0 = $(`<div id="html_6ab60638ac914b38dc0dc826225333b0" style="width: 100.0%; height: 100.0%;">         <b>金門縣烏坵鄉公所大廳</b><br>         類型: unknown<br>         最近測站: 新竹<br>         測站AQI: 38<br>         距離: 147.4 km<br>         風險等級: Low Risk         </div>`)[0];
+                popup_0cf29d0aac979f80d977bb9d40fe6b81.setContent(html_6ab60638ac914b38dc0dc826225333b0);
+            
+        
+
+        marker_2df838d3c75b52026585be5dd39295db.bindPopup(popup_0cf29d0aac979f80d977bb9d40fe6b81)
+        ;
+
+        
+    
+    
+                marker_2df838d3c75b52026585be5dd39295db.setIcon(icon_5f21682f4bf9f5ee0781d7312452d41d);
+            
+    
+            var marker_71690f5a7e98adc6b60cf86daf1f3368 = L.marker(
+                [24.814018, 121.406238],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_4a1fabbcdda7f8b45339828634cac736 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f38d7090be3c75115427234d6b4952d7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_afa4489fdafbf429ec6a80392ad85553 = $(`<div id="html_afa4489fdafbf429ec6a80392ad85553" style="width: 100.0%; height: 100.0%;">         <b>霞雲社區活動中心</b><br>         類型: indoor<br>         最近測站: 桃園<br>         測站AQI: 48<br>         距離: 14.4 km<br>         風險等級: Low Risk         </div>`)[0];
+                popup_f38d7090be3c75115427234d6b4952d7.setContent(html_afa4489fdafbf429ec6a80392ad85553);
+            
+        
+
+        marker_71690f5a7e98adc6b60cf86daf1f3368.bindPopup(popup_f38d7090be3c75115427234d6b4952d7)
+        ;
+
+        
+    
+    
+                marker_71690f5a7e98adc6b60cf86daf1f3368.setIcon(icon_4a1fabbcdda7f8b45339828634cac736);
+            
+    
+            var marker_aa737c272ca9b356995dd1858fde10bb = L.marker(
+                [24.820601, 121.351987],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_9d5eab2adec3595393f662fb284d35aa = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_685b657a1e6348663850d2deb84f8790 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8082f722de8a0ffa982dc2a2cd20f844 = $(`<div id="html_8082f722de8a0ffa982dc2a2cd20f844" style="width: 100.0%; height: 100.0%;">         <b>澤仁里辦公處</b><br>         類型: indoor<br>         最近測站: 桃園<br>         測站AQI: 48<br>         距離: 10.3 km<br>         風險等級: Low Risk         </div>`)[0];
+                popup_685b657a1e6348663850d2deb84f8790.setContent(html_8082f722de8a0ffa982dc2a2cd20f844);
+            
+        
+
+        marker_aa737c272ca9b356995dd1858fde10bb.bindPopup(popup_685b657a1e6348663850d2deb84f8790)
+        ;
+
+        
+    
+    
+                marker_aa737c272ca9b356995dd1858fde10bb.setIcon(icon_9d5eab2adec3595393f662fb284d35aa);
+            
+    
+            var marker_987c97339af7506185a054cf81f63230 = L.marker(
+                [24.797047, 121.334302],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_601c1136abf49ebf77f8705fa5b5c004 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_960e311da26e228cde41c9c471f8311a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3491cd1b685720ab497d21e1726490ac = $(`<div id="html_3491cd1b685720ab497d21e1726490ac" style="width: 100.0%; height: 100.0%;">         <b>奎輝里活動中心</b><br>         類型: indoor<br>         最近測站: 桃園<br>         測站AQI: 48<br>         距離: 12.0 km<br>         風險等級: Low Risk         </div>`)[0];
+                popup_960e311da26e228cde41c9c471f8311a.setContent(html_3491cd1b685720ab497d21e1726490ac);
+            
+        
+
+        marker_987c97339af7506185a054cf81f63230.bindPopup(popup_960e311da26e228cde41c9c471f8311a)
+        ;
+
+        
+    
+    
+                marker_987c97339af7506185a054cf81f63230.setIcon(icon_601c1136abf49ebf77f8705fa5b5c004);
+            
+    
+            var marker_657e1804c6c142d9adc5a79d293902bd = L.marker(
+                [24.706112, 121.354462],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_1cc31a1315347905d047d9a68d751fc4 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "question-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1366d8f8618c6b71fabe3d4ab4ee6635 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d2c91de101d9879b514003b449ff0e46 = $(`<div id="html_d2c91de101d9879b514003b449ff0e46" style="width: 100.0%; height: 100.0%;">         <b>高義教會</b><br>         類型: unknown<br>         最近測站: 桃園<br>         測站AQI: 48<br>         距離: 22.2 km<br>         風險等級: Low Risk         </div>`)[0];
+                popup_1366d8f8618c6b71fabe3d4ab4ee6635.setContent(html_d2c91de101d9879b514003b449ff0e46);
+            
+        
+
+        marker_657e1804c6c142d9adc5a79d293902bd.bindPopup(popup_1366d8f8618c6b71fabe3d4ab4ee6635)
+        ;
+
+        
+    
+    
+                marker_657e1804c6c142d9adc5a79d293902bd.setIcon(icon_1cc31a1315347905d047d9a68d751fc4);
+            
+    
+            var marker_708500311b8ec128602173cef353f1b2 = L.marker(
+                [25.956666, 119.977206],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_5e252e940a0be766f927ece928b716ab = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7b769ac0db3bee779b521f3473e3291f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8421597a93731d57b77b7b4b7c940cfd = $(`<div id="html_8421597a93731d57b77b7b4b7c940cfd" style="width: 100.0%; height: 100.0%;">         <b>東莒老人活動中心</b><br>         類型: indoor<br>         最近測站: 新竹<br>         測站AQI: 38<br>         距離: 158.5 km<br>         風險等級: Low Risk         </div>`)[0];
+                popup_7b769ac0db3bee779b521f3473e3291f.setContent(html_8421597a93731d57b77b7b4b7c940cfd);
+            
+        
+
+        marker_708500311b8ec128602173cef353f1b2.bindPopup(popup_7b769ac0db3bee779b521f3473e3291f)
+        ;
+
+        
+    
+    
+                marker_708500311b8ec128602173cef353f1b2.setIcon(icon_5e252e940a0be766f927ece928b716ab);
+            
+    
+            var marker_b6d415ac38c945825a4cf216a4ecaa5e = L.marker(
+                [25.961848, 119.985351],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_aa8f12c1cb45c7544fdc66a0ff818f63 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "question-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ec0bf2bc922c627909c289f70ca517b8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8ca72bafdba68d39860eb9145ee68936 = $(`<div id="html_8ca72bafdba68d39860eb9145ee68936" style="width: 100.0%; height: 100.0%;">         <b>福正風景管理處</b><br>         類型: unknown<br>         最近測站: 新竹<br>         測站AQI: 38<br>         距離: 158.5 km<br>         風險等級: Low Risk         </div>`)[0];
+                popup_ec0bf2bc922c627909c289f70ca517b8.setContent(html_8ca72bafdba68d39860eb9145ee68936);
+            
+        
+
+        marker_b6d415ac38c945825a4cf216a4ecaa5e.bindPopup(popup_ec0bf2bc922c627909c289f70ca517b8)
+        ;
+
+        
+    
+    
+                marker_b6d415ac38c945825a4cf216a4ecaa5e.setIcon(icon_aa8f12c1cb45c7544fdc66a0ff818f63);
+            
+    
+            var marker_4f9dd484195b77281cdcbf5d249c0744 = L.marker(
+                [25.97828, 119.932125],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_b6f87b7ea0ec2d71fb580dad3a1dd30a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4a024f6fd128300648c18efb535602bb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5c31552579f8ef90cf3e34d0850c371d = $(`<div id="html_5c31552579f8ef90cf3e34d0850c371d" style="width: 100.0%; height: 100.0%;">         <b>莒光指揮部國軍文康中心</b><br>         類型: indoor<br>         最近測站: 新竹<br>         測站AQI: 38<br>         距離: 163.2 km<br>         風險等級: Low Risk         </div>`)[0];
+                popup_4a024f6fd128300648c18efb535602bb.setContent(html_5c31552579f8ef90cf3e34d0850c371d);
+            
+        
+
+        marker_4f9dd484195b77281cdcbf5d249c0744.bindPopup(popup_4a024f6fd128300648c18efb535602bb)
+        ;
+
+        
+    
+    
+                marker_4f9dd484195b77281cdcbf5d249c0744.setIcon(icon_b6f87b7ea0ec2d71fb580dad3a1dd30a);
+            
+    
+            var marker_8249c597a9803cbd45f5d8ba2eacd139 = L.marker(
+                [25.972438, 119.944922],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_b16da222f8851ab832c143297884e715 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b8ebb961617d6bea77cbd3a29f392cf1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f13d8194a3b422156f1f57921544da66 = $(`<div id="html_f13d8194a3b422156f1f57921544da66" style="width: 100.0%; height: 100.0%;">         <b>田沃老人活動中心</b><br>         類型: indoor<br>         最近測站: 新竹<br>         測站AQI: 38<br>         距離: 161.9 km<br>         風險等級: Low Risk         </div>`)[0];
+                popup_b8ebb961617d6bea77cbd3a29f392cf1.setContent(html_f13d8194a3b422156f1f57921544da66);
+            
+        
+
+        marker_8249c597a9803cbd45f5d8ba2eacd139.bindPopup(popup_b8ebb961617d6bea77cbd3a29f392cf1)
+        ;
+
+        
+    
+    
+                marker_8249c597a9803cbd45f5d8ba2eacd139.setIcon(icon_b16da222f8851ab832c143297884e715);
+            
+    
+            var marker_1bd5d47d3bd13677b9c50ded8fc9d23b = L.marker(
+                [25.969995, 119.933712],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_733505a23291d35400a00a2c6863efb5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_258e6e188507ea6dbfc75ef8caef014d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f95fe510053bdc820bf6ac2d1e00efe4 = $(`<div id="html_f95fe510053bdc820bf6ac2d1e00efe4" style="width: 100.0%; height: 100.0%;">         <b>青帆老人活動中心</b><br>         類型: indoor<br>         最近測站: 新竹<br>         測站AQI: 38<br>         距離: 162.3 km<br>         風險等級: Low Risk         </div>`)[0];
+                popup_258e6e188507ea6dbfc75ef8caef014d.setContent(html_f95fe510053bdc820bf6ac2d1e00efe4);
+            
+        
+
+        marker_1bd5d47d3bd13677b9c50ded8fc9d23b.bindPopup(popup_258e6e188507ea6dbfc75ef8caef014d)
+        ;
+
+        
+    
+    
+                marker_1bd5d47d3bd13677b9c50ded8fc9d23b.setIcon(icon_733505a23291d35400a00a2c6863efb5);
+            
+    
+            var marker_ad12971d553b80183ce3466882db6b12 = L.marker(
+                [25.970819, 119.933934],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_7db3d1994ce1c2758b9538643600db01 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_705ac5a17a44dea2ea4ce140ac6d45f1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_307edc6227e00e83fe3f08c3a9ba2718 = $(`<div id="html_307edc6227e00e83fe3f08c3a9ba2718" style="width: 100.0%; height: 100.0%;">         <b>敬恆國中小禮堂</b><br>         類型: indoor<br>         最近測站: 新竹<br>         測站AQI: 38<br>         距離: 162.4 km<br>         風險等級: Low Risk         </div>`)[0];
+                popup_705ac5a17a44dea2ea4ce140ac6d45f1.setContent(html_307edc6227e00e83fe3f08c3a9ba2718);
+            
+        
+
+        marker_ad12971d553b80183ce3466882db6b12.bindPopup(popup_705ac5a17a44dea2ea4ce140ac6d45f1)
+        ;
+
+        
+    
+    
+                marker_ad12971d553b80183ce3466882db6b12.setIcon(icon_7db3d1994ce1c2758b9538643600db01);
+            
+    
+            var marker_4ec77e8ebc508c6d6ef09cdc2a64bf2e = L.marker(
+                [25.957484, 119.97711],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_991888e0b3e9f4d7fa4235e4c68e6b30 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1435e938420a6eaf5ec685d41864032b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_85420009de87f1c9caeb3924c52e49df = $(`<div id="html_85420009de87f1c9caeb3924c52e49df" style="width: 100.0%; height: 100.0%;">         <b>東莒國小綜合教室</b><br>         類型: indoor<br>         最近測站: 新竹<br>         測站AQI: 38<br>         距離: 158.6 km<br>         風險等級: Low Risk         </div>`)[0];
+                popup_1435e938420a6eaf5ec685d41864032b.setContent(html_85420009de87f1c9caeb3924c52e49df);
+            
+        
+
+        marker_4ec77e8ebc508c6d6ef09cdc2a64bf2e.bindPopup(popup_1435e938420a6eaf5ec685d41864032b)
+        ;
+
+        
+    
+    
+                marker_4ec77e8ebc508c6d6ef09cdc2a64bf2e.setIcon(icon_991888e0b3e9f4d7fa4235e4c68e6b30);
+            
+    
+            var marker_408cb7e101c8bb77102d6052ddad7016 = L.marker(
+                [26.0, 121.051297],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_2de25a7366d150bb6e9c254cd72fe773 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_57752d2a53943d35568895371ebb0b86 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_cc26fd9f44413d02d4218082d8e14433 = $(`<div id="html_cc26fd9f44413d02d4218082d8e14433" style="width: 100.0%; height: 100.0%;">         <b>石牌社區活動中心</b><br>         類型: indoor<br>         最近測站: 新北<br>         測站AQI: 62<br>         距離: 116.6 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_57752d2a53943d35568895371ebb0b86.setContent(html_cc26fd9f44413d02d4218082d8e14433);
+            
+        
+
+        marker_408cb7e101c8bb77102d6052ddad7016.bindPopup(popup_57752d2a53943d35568895371ebb0b86)
+        ;
+
+        
+    
+    
+                marker_408cb7e101c8bb77102d6052ddad7016.setIcon(icon_2de25a7366d150bb6e9c254cd72fe773);
+            
+    
+            var marker_02eac8c675cc7a85c430b10f7eaf7eef = L.marker(
+                [24.978234, 121.147333],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_97fd38a5e7f9a36984005d5488eb9201 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ee4a5d12890785813f6e21b09b4de778 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ed8959dac95fcaaa1ab12c8b647b8756 = $(`<div id="html_ed8959dac95fcaaa1ab12c8b647b8756" style="width: 100.0%; height: 100.0%;">         <b>上大社區活動中心</b><br>         類型: indoor<br>         最近測站: 桃園<br>         測站AQI: 48<br>         距離: 17.7 km<br>         風險等級: Low Risk         </div>`)[0];
+                popup_ee4a5d12890785813f6e21b09b4de778.setContent(html_ed8959dac95fcaaa1ab12c8b647b8756);
+            
+        
+
+        marker_02eac8c675cc7a85c430b10f7eaf7eef.bindPopup(popup_ee4a5d12890785813f6e21b09b4de778)
+        ;
+
+        
+    
+    
+                marker_02eac8c675cc7a85c430b10f7eaf7eef.setIcon(icon_97fd38a5e7f9a36984005d5488eb9201);
+            
+    
+            var marker_4b894da75c7ea1b1a2479e979146c363 = L.marker(
+                [25.028242, 121.073317],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_5e94e8f789b6da2724a7a3e10d6b2fe3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0e3328bc1ad9ebf0688531290337c4ba = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_78c7beada237b60b93647d5fef5147a5 = $(`<div id="html_78c7beada237b60b93647d5fef5147a5" style="width: 100.0%; height: 100.0%;">         <b>武威社區活動中心</b><br>         類型: indoor<br>         最近測站: 桃園<br>         測站AQI: 48<br>         距離: 26.9 km<br>         風險等級: Low Risk         </div>`)[0];
+                popup_0e3328bc1ad9ebf0688531290337c4ba.setContent(html_78c7beada237b60b93647d5fef5147a5);
+            
+        
+
+        marker_4b894da75c7ea1b1a2479e979146c363.bindPopup(popup_0e3328bc1ad9ebf0688531290337c4ba)
+        ;
+
+        
+    
+    
+                marker_4b894da75c7ea1b1a2479e979146c363.setIcon(icon_5e94e8f789b6da2724a7a3e10d6b2fe3);
+            
+    
+            var marker_796e060202a3add0f518a59f31f35e5b = L.marker(
+                [25.049298, 121.154708],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_07bfa95fba165aab13f42fc46aa1ba37 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_df4e7dfcc6fa5a448d4d0d5465aecbad = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_60921a1786227c336e83dc9668bd7d35 = $(`<div id="html_60921a1786227c336e83dc9668bd7d35" style="width: 100.0%; height: 100.0%;">         <b>塔腳社區活動中心</b><br>         類型: indoor<br>         最近測站: 桃園<br>         測站AQI: 48<br>         距離: 22.1 km<br>         風險等級: Low Risk         </div>`)[0];
+                popup_df4e7dfcc6fa5a448d4d0d5465aecbad.setContent(html_60921a1786227c336e83dc9668bd7d35);
+            
+        
+
+        marker_796e060202a3add0f518a59f31f35e5b.bindPopup(popup_df4e7dfcc6fa5a448d4d0d5465aecbad)
+        ;
+
+        
+    
+    
+                marker_796e060202a3add0f518a59f31f35e5b.setIcon(icon_07bfa95fba165aab13f42fc46aa1ba37);
+            
+    
+            var marker_412323cb9496d776a7ef3a2b353f9316 = L.marker(
+                [25.019018, 121.153383],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_03bfe78f7e65572e3b3412f8606215e0 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2173eba8efe9983bd5b3cd49ae862c6e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d574cac059c185e885c420361980216e = $(`<div id="html_d574cac059c185e885c420361980216e" style="width: 100.0%; height: 100.0%;">         <b>廣福社區活動中心</b><br>         類型: indoor<br>         最近測站: 桃園<br>         測站AQI: 48<br>         距離: 19.8 km<br>         風險等級: Low Risk         </div>`)[0];
+                popup_2173eba8efe9983bd5b3cd49ae862c6e.setContent(html_d574cac059c185e885c420361980216e);
+            
+        
+
+        marker_412323cb9496d776a7ef3a2b353f9316.bindPopup(popup_2173eba8efe9983bd5b3cd49ae862c6e)
+        ;
+
+        
+    
+    
+                marker_412323cb9496d776a7ef3a2b353f9316.setIcon(icon_03bfe78f7e65572e3b3412f8606215e0);
+            
+    
+            var marker_1890a93d814397ecd8f08c0cb38ef7ab = L.marker(
+                [25.045941, 121.142939],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_101f5f717e1549d43ca80836d9000da5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "question-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8a105b608aed543957cc7b8124360cac = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fac051b0d22a79fc3a546cc92235b53b = $(`<div id="html_fac051b0d22a79fc3a546cc92235b53b" style="width: 100.0%; height: 100.0%;">         <b>草漯國民小學</b><br>         類型: unknown<br>         最近測站: 桃園<br>         測站AQI: 48<br>         距離: 22.7 km<br>         風險等級: Low Risk         </div>`)[0];
+                popup_8a105b608aed543957cc7b8124360cac.setContent(html_fac051b0d22a79fc3a546cc92235b53b);
+            
+        
+
+        marker_1890a93d814397ecd8f08c0cb38ef7ab.bindPopup(popup_8a105b608aed543957cc7b8124360cac)
+        ;
+
+        
+    
+    
+                marker_1890a93d814397ecd8f08c0cb38ef7ab.setIcon(icon_101f5f717e1549d43ca80836d9000da5);
+            
+    
+            var marker_1e4bb08ec41d1e427071f70559d39003 = L.marker(
+                [24.979129, 121.146755],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_babaca65fbd017ebf07ef86330309051 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "question-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a8828c3879f5e12ac76fbde4888b37fe = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b0daf3011a517115807972ba06deaa78 = $(`<div id="html_b0daf3011a517115807972ba06deaa78" style="width: 100.0%; height: 100.0%;">         <b>上大國民小學</b><br>         類型: unknown<br>         最近測站: 桃園<br>         測站AQI: 48<br>         距離: 17.8 km<br>         風險等級: Low Risk         </div>`)[0];
+                popup_a8828c3879f5e12ac76fbde4888b37fe.setContent(html_b0daf3011a517115807972ba06deaa78);
+            
+        
+
+        marker_1e4bb08ec41d1e427071f70559d39003.bindPopup(popup_a8828c3879f5e12ac76fbde4888b37fe)
+        ;
+
+        
+    
+    
+                marker_1e4bb08ec41d1e427071f70559d39003.setIcon(icon_babaca65fbd017ebf07ef86330309051);
+            
+    
+            var marker_f6036ae1aa97e8f2ad0a1f91540b36b7 = L.marker(
+                [24.999596, 121.162676],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_7337f45ad22f93c05cca2fdec7c80bbc = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "question-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_12988f50a688ae6e116865b605ae57ac = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7d345a9c146ab0b26904ff0483e305cb = $(`<div id="html_7d345a9c146ab0b26904ff0483e305cb" style="width: 100.0%; height: 100.0%;">         <b>崙坪國民小學</b><br>         類型: unknown<br>         最近測站: 桃園<br>         測站AQI: 48<br>         距離: 17.7 km<br>         風險等級: Low Risk         </div>`)[0];
+                popup_12988f50a688ae6e116865b605ae57ac.setContent(html_7d345a9c146ab0b26904ff0483e305cb);
+            
+        
+
+        marker_f6036ae1aa97e8f2ad0a1f91540b36b7.bindPopup(popup_12988f50a688ae6e116865b605ae57ac)
+        ;
+
+        
+    
+    
+                marker_f6036ae1aa97e8f2ad0a1f91540b36b7.setIcon(icon_7337f45ad22f93c05cca2fdec7c80bbc);
+            
+    
+            var marker_e000df8cf9a12f34937059b75548d364 = L.marker(
+                [25.062195, 121.1285],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_dfe9c0fffbce4b75d0b564f6abf8315e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "question-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_034891cbac1e872f2a14fcad267a5251 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_397762913d1761434fe7fcd2c975cde3 = $(`<div id="html_397762913d1761434fe7fcd2c975cde3" style="width: 100.0%; height: 100.0%;">         <b>富林國民小學</b><br>         類型: unknown<br>         最近測站: 桃園<br>         測站AQI: 48<br>         距離: 25.0 km<br>         風險等級: Low Risk         </div>`)[0];
+                popup_034891cbac1e872f2a14fcad267a5251.setContent(html_397762913d1761434fe7fcd2c975cde3);
+            
+        
+
+        marker_e000df8cf9a12f34937059b75548d364.bindPopup(popup_034891cbac1e872f2a14fcad267a5251)
+        ;
+
+        
+    
+    
+                marker_e000df8cf9a12f34937059b75548d364.setIcon(icon_dfe9c0fffbce4b75d0b564f6abf8315e);
+            
+    
+            var marker_7da7b7cc5e97379e37d56c078152052c = L.marker(
+                [25.062176, 121.128468],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_e3464e09417dd6ebbf404f575970f1fc = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "question-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_021c25a652352de0aa0e67e694714ed9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d9aecadbaed13564b2027595948d83c9 = $(`<div id="html_d9aecadbaed13564b2027595948d83c9" style="width: 100.0%; height: 100.0%;">         <b>樹林國民小學</b><br>         類型: unknown<br>         最近測站: 桃園<br>         測站AQI: 48<br>         距離: 25.0 km<br>         風險等級: Low Risk         </div>`)[0];
+                popup_021c25a652352de0aa0e67e694714ed9.setContent(html_d9aecadbaed13564b2027595948d83c9);
+            
+        
+
+        marker_7da7b7cc5e97379e37d56c078152052c.bindPopup(popup_021c25a652352de0aa0e67e694714ed9)
+        ;
+
+        
+    
+    
+                marker_7da7b7cc5e97379e37d56c078152052c.setIcon(icon_e3464e09417dd6ebbf404f575970f1fc);
+            
+    
+            var marker_9a119b00563f3219cf3cc54047966aed = L.marker(
+                [25.028281, 121.083597],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_02c0078809461bb9af264313945b952d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_25d94844bc403a0901466e446769027c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4c49491202c2e2a056a30cc5e16e7855 = $(`<div id="html_4c49491202c2e2a056a30cc5e16e7855" style="width: 100.0%; height: 100.0%;">         <b>觀音區公所綠資源中心</b><br>         類型: indoor<br>         最近測站: 桃園<br>         測站AQI: 48<br>         距離: 26.1 km<br>         風險等級: Low Risk         </div>`)[0];
+                popup_25d94844bc403a0901466e446769027c.setContent(html_4c49491202c2e2a056a30cc5e16e7855);
+            
+        
+
+        marker_9a119b00563f3219cf3cc54047966aed.bindPopup(popup_25d94844bc403a0901466e446769027c)
+        ;
+
+        
+    
+    
+                marker_9a119b00563f3219cf3cc54047966aed.setIcon(icon_02c0078809461bb9af264313945b952d);
+            
+    
+            var marker_9a0b6e296d8f1cdd2b452daac2e54133 = L.marker(
+                [22.615, 120.32],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_1fecbba4adb0abe379865f1961fe54c4 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "question-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5420a9c61de0243d86fff858d1af83f1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fc727b9912f8bd417f6c64fa9e0d67dc = $(`<div id="html_fc727b9912f8bd417f6c64fa9e0d67dc" style="width: 100.0%; height: 100.0%;">         <b>高雄市前鎮區光華國民小學</b><br>         類型: unknown<br>         最近測站: 高雄<br>         測站AQI: 78<br>         距離: 2.6 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_5420a9c61de0243d86fff858d1af83f1.setContent(html_fc727b9912f8bd417f6c64fa9e0d67dc);
+            
+        
+
+        marker_9a0b6e296d8f1cdd2b452daac2e54133.bindPopup(popup_5420a9c61de0243d86fff858d1af83f1)
+        ;
+
+        
+    
+    
+                marker_9a0b6e296d8f1cdd2b452daac2e54133.setIcon(icon_1fecbba4adb0abe379865f1961fe54c4);
+            
+    
+            var marker_7b24dc74f24f0bfcbbde5af6afb7a2ee = L.marker(
+                [22.365009, 120.905497],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_4c0226dbab999aabf01bdb3ba2c9558c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f946fb774eaa9542c5321aba1e2c183d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_daf01a40fdc22aac544d26d56fc4aba9 = $(`<div id="html_daf01a40fdc22aac544d26d56fc4aba9" style="width: 100.0%; height: 100.0%;">         <b>大武國小</b><br>         類型: indoor<br>         最近測站: 屏東<br>         測站AQI: 52<br>         距離: 44.3 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_f946fb774eaa9542c5321aba1e2c183d.setContent(html_daf01a40fdc22aac544d26d56fc4aba9);
+            
+        
+
+        marker_7b24dc74f24f0bfcbbde5af6afb7a2ee.bindPopup(popup_f946fb774eaa9542c5321aba1e2c183d)
+        ;
+
+        
+    
+    
+                marker_7b24dc74f24f0bfcbbde5af6afb7a2ee.setIcon(icon_4c0226dbab999aabf01bdb3ba2c9558c);
+            
+    
+            var marker_fbcf7f1f984e3ce22ad3d2b206739d44 = L.marker(
+                [24.64686, 120.894048],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_de14cacfc2b1e0c9860d9792f890c7fd = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1ee9267e443717ab634150ea91f6fadc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_741f4ea35dd46a0e4f6572d3ebbc1774 = $(`<div id="html_741f4ea35dd46a0e4f6572d3ebbc1774" style="width: 100.0%; height: 100.0%;">         <b>尖山國小操場</b><br>         類型: indoor<br>         最近測站: 新竹<br>         測站AQI: 38<br>         距離: 17.0 km<br>         風險等級: Low Risk         </div>`)[0];
+                popup_1ee9267e443717ab634150ea91f6fadc.setContent(html_741f4ea35dd46a0e4f6572d3ebbc1774);
+            
+        
+
+        marker_fbcf7f1f984e3ce22ad3d2b206739d44.bindPopup(popup_1ee9267e443717ab634150ea91f6fadc)
+        ;
+
+        
+    
+    
+                marker_fbcf7f1f984e3ce22ad3d2b206739d44.setIcon(icon_de14cacfc2b1e0c9860d9792f890c7fd);
+            
+    
+            var marker_d115cb2fd15869ecc6da901c2a6d48ee = L.marker(
+                [22.527, 120.343],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_fbb6315cb297752260ea5e43d5c79d69 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "question-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7fde3997daa59a70aa42191b5beba345 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2684afc990bf73a4dd02c272f70a57d7 = $(`<div id="html_2684afc990bf73a4dd02c272f70a57d7" style="width: 100.0%; height: 100.0%;">         <b>高雄市小港區鳳林國民小學</b><br>         類型: unknown<br>         最近測站: 高雄<br>         測站AQI: 78<br>         距離: 9.2 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_7fde3997daa59a70aa42191b5beba345.setContent(html_2684afc990bf73a4dd02c272f70a57d7);
+            
+        
+
+        marker_d115cb2fd15869ecc6da901c2a6d48ee.bindPopup(popup_7fde3997daa59a70aa42191b5beba345)
+        ;
+
+        
+    
+    
+                marker_d115cb2fd15869ecc6da901c2a6d48ee.setIcon(icon_fbb6315cb297752260ea5e43d5c79d69);
+            
+    
+            var marker_b9605531389bbd1a5714c094677af4b6 = L.marker(
+                [22.757534, 120.754782],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_eb1a203eb2bebd03a4252b4bef552d6a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8a534f78e74ddfb767faa316e7e87331 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_da32d0efe8316bfb5e1ee083df52a202 = $(`<div id="html_da32d0efe8316bfb5e1ee083df52a202" style="width: 100.0%; height: 100.0%;">         <b>大武社區活動中心</b><br>         類型: indoor<br>         最近測站: 台東<br>         測站AQI: 40<br>         距離: 35.7 km<br>         風險等級: Low Risk         </div>`)[0];
+                popup_8a534f78e74ddfb767faa316e7e87331.setContent(html_da32d0efe8316bfb5e1ee083df52a202);
+            
+        
+
+        marker_b9605531389bbd1a5714c094677af4b6.bindPopup(popup_8a534f78e74ddfb767faa316e7e87331)
+        ;
+
+        
+    
+    
+                marker_b9605531389bbd1a5714c094677af4b6.setIcon(icon_eb1a203eb2bebd03a4252b4bef552d6a);
+            
+    
+            var marker_7490e995cce4cc36c31d5eeefe1ffd77 = L.marker(
+                [24.308073, 121.748879],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_312e39054c2a449aa3a3a3b9e432370e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_cf4d2e6a2d8e7414b9f3e9a7d4f9e2df = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a022f74f7275bae090c1b032224d00fb = $(`<div id="html_a022f74f7275bae090c1b032224d00fb" style="width: 100.0%; height: 100.0%;">         <b>和平國小</b><br>         類型: indoor<br>         最近測站: 宜蘭<br>         測站AQI: 42<br>         距離: 43.9 km<br>         風險等級: Low Risk         </div>`)[0];
+                popup_cf4d2e6a2d8e7414b9f3e9a7d4f9e2df.setContent(html_a022f74f7275bae090c1b032224d00fb);
+            
+        
+
+        marker_7490e995cce4cc36c31d5eeefe1ffd77.bindPopup(popup_cf4d2e6a2d8e7414b9f3e9a7d4f9e2df)
+        ;
+
+        
+    
+    
+                marker_7490e995cce4cc36c31d5eeefe1ffd77.setIcon(icon_312e39054c2a449aa3a3a3b9e432370e);
+            
+    
+            var marker_838e1839463568997d36c2addac999cf = L.marker(
+                [22.653475, 120.630874],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_bc501cf43260d7c7810d5a39307d0016 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7f29b562f4d57c706095ab49d9627688 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_980144ce8d2a99f563bf0880ee64755d = $(`<div id="html_980144ce8d2a99f563bf0880ee64755d" style="width: 100.0%; height: 100.0%;">         <b>佳義社區活動中心</b><br>         類型: indoor<br>         最近測站: 屏東<br>         測站AQI: 52<br>         距離: 21.7 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_7f29b562f4d57c706095ab49d9627688.setContent(html_980144ce8d2a99f563bf0880ee64755d);
+            
+        
+
+        marker_838e1839463568997d36c2addac999cf.bindPopup(popup_7f29b562f4d57c706095ab49d9627688)
+        ;
+
+        
+    
+    
+                marker_838e1839463568997d36c2addac999cf.setIcon(icon_bc501cf43260d7c7810d5a39307d0016);
+            
+    
+            var marker_69b6b6cff7a7f47135282b3713215ec8 = L.marker(
+                [23.971414, 120.599689],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_be1896dbc4844c484520a63550432202 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_277e4bc3aa639f737cafea6cd70025d6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_deccd115ca28616554bce4b8d16cb234 = $(`<div id="html_deccd115ca28616554bce4b8d16cb234" style="width: 100.0%; height: 100.0%;">         <b>中東社區活動中心</b><br>         類型: indoor<br>         最近測站: 彰化<br>         測站AQI: 68<br>         距離: 10.6 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_277e4bc3aa639f737cafea6cd70025d6.setContent(html_deccd115ca28616554bce4b8d16cb234);
+            
+        
+
+        marker_69b6b6cff7a7f47135282b3713215ec8.bindPopup(popup_277e4bc3aa639f737cafea6cd70025d6)
+        ;
+
+        
+    
+    
+                marker_69b6b6cff7a7f47135282b3713215ec8.setIcon(icon_be1896dbc4844c484520a63550432202);
+            
+    
+            var marker_2c2014bc8fb70bdf6e13a354a0eea2e2 = L.marker(
+                [23.961057, 120.574848],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_d9867652093c17b23f3ccf388c4f1321 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_11285d45f340a34b433720e58a54693d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f2f14ed80104ce74f2a66fe2e4ca233c = $(`<div id="html_f2f14ed80104ce74f2a66fe2e4ca233c" style="width: 100.0%; height: 100.0%;">         <b>崇實高工體育館</b><br>         類型: indoor<br>         最近測站: 彰化<br>         測站AQI: 68<br>         距離: 8.8 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_11285d45f340a34b433720e58a54693d.setContent(html_f2f14ed80104ce74f2a66fe2e4ca233c);
+            
+        
+
+        marker_2c2014bc8fb70bdf6e13a354a0eea2e2.bindPopup(popup_11285d45f340a34b433720e58a54693d)
+        ;
+
+        
+    
+    
+                marker_2c2014bc8fb70bdf6e13a354a0eea2e2.setIcon(icon_d9867652093c17b23f3ccf388c4f1321);
+            
+    
+            var marker_10b3ca8d1ada98a5945be6045905396f = L.marker(
+                [24.062538, 120.516345],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_9f15a876cc66617cc65c5e7cfac6f819 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5162fc5265df878feb1867d5007b902c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f3c0545d19c261aa647c2673d821f2b0 = $(`<div id="html_f3c0545d19c261aa647c2673d821f2b0" style="width: 100.0%; height: 100.0%;">         <b>東芳國小</b><br>         類型: indoor<br>         最近測站: 彰化<br>         測站AQI: 68<br>         距離: 7.1 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_5162fc5265df878feb1867d5007b902c.setContent(html_f3c0545d19c261aa647c2673d821f2b0);
+            
+        
+
+        marker_10b3ca8d1ada98a5945be6045905396f.bindPopup(popup_5162fc5265df878feb1867d5007b902c)
+        ;
+
+        
+    
+    
+                marker_10b3ca8d1ada98a5945be6045905396f.setIcon(icon_9f15a876cc66617cc65c5e7cfac6f819);
+            
+    
+            var marker_eb8ec2f4b0e3bced9ac3e3f68df5b0fa = L.marker(
+                [23.95268, 120.563531],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_ac695405adad2742c722f2700ede1f12 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_65da7740881b0807689482d2f79fee96 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ff0dc1015bc27761ae4b68b05d445c24 = $(`<div id="html_ff0dc1015bc27761ae4b68b05d445c24" style="width: 100.0%; height: 100.0%;">         <b>三義社區活動中心</b><br>         類型: indoor<br>         最近測站: 彰化<br>         測站AQI: 68<br>         距離: 8.3 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_65da7740881b0807689482d2f79fee96.setContent(html_ff0dc1015bc27761ae4b68b05d445c24);
+            
+        
+
+        marker_eb8ec2f4b0e3bced9ac3e3f68df5b0fa.bindPopup(popup_65da7740881b0807689482d2f79fee96)
+        ;
+
+        
+    
+    
+                marker_eb8ec2f4b0e3bced9ac3e3f68df5b0fa.setIcon(icon_ac695405adad2742c722f2700ede1f12);
+            
+    
+            var marker_86f0fe809965628d35b62dc87728f5dc = L.marker(
+                [23.963213, 120.579502],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_f03d8a7ddd233184d053022cb2d4bcbd = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7244766d3370f4b49e9465b6fbb74a91 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bd2371f03ac773ba77fc951072fd6076 = $(`<div id="html_bd2371f03ac773ba77fc951072fd6076" style="width: 100.0%; height: 100.0%;">         <b>大同國中</b><br>         類型: indoor<br>         最近測站: 彰化<br>         測站AQI: 68<br>         距離: 9.1 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_7244766d3370f4b49e9465b6fbb74a91.setContent(html_bd2371f03ac773ba77fc951072fd6076);
+            
+        
+
+        marker_86f0fe809965628d35b62dc87728f5dc.bindPopup(popup_7244766d3370f4b49e9465b6fbb74a91)
+        ;
+
+        
+    
+    
+                marker_86f0fe809965628d35b62dc87728f5dc.setIcon(icon_f03d8a7ddd233184d053022cb2d4bcbd);
+            
+    
+            var marker_ec3838afc9021b5fca932426d7880d53 = L.marker(
+                [23.955187, 120.581692],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_0d93c9bec61a12521abd9afc496aaba0 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_21aaee0d81b472f5c35a1e9af8983965 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5939f4c8eb01a903c6e304c8aad29caf = $(`<div id="html_5939f4c8eb01a903c6e304c8aad29caf" style="width: 100.0%; height: 100.0%;">         <b>員林農工體育館</b><br>         類型: indoor<br>         最近測站: 彰化<br>         測站AQI: 68<br>         距離: 9.7 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_21aaee0d81b472f5c35a1e9af8983965.setContent(html_5939f4c8eb01a903c6e304c8aad29caf);
+            
+        
+
+        marker_ec3838afc9021b5fca932426d7880d53.bindPopup(popup_21aaee0d81b472f5c35a1e9af8983965)
+        ;
+
+        
+    
+    
+                marker_ec3838afc9021b5fca932426d7880d53.setIcon(icon_0d93c9bec61a12521abd9afc496aaba0);
+            
+    
+            var marker_656dabdb8e669e00fe8ba3c0202df4f8 = L.marker(
+                [23.961879, 120.587309],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_da0aae78e4327279c65adff846c80df2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_65c7714831645d6268e83a21f0523b2e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_20371e67584976c0c16973a6b912645c = $(`<div id="html_20371e67584976c0c16973a6b912645c" style="width: 100.0%; height: 100.0%;">         <b>員林市員東國小</b><br>         類型: indoor<br>         最近測站: 彰化<br>         測站AQI: 68<br>         距離: 9.8 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_65c7714831645d6268e83a21f0523b2e.setContent(html_20371e67584976c0c16973a6b912645c);
+            
+        
+
+        marker_656dabdb8e669e00fe8ba3c0202df4f8.bindPopup(popup_65c7714831645d6268e83a21f0523b2e)
+        ;
+
+        
+    
+    
+                marker_656dabdb8e669e00fe8ba3c0202df4f8.setIcon(icon_da0aae78e4327279c65adff846c80df2);
+            
+    
+            var marker_6593f36ce02521351032475d1cbe8b6c = L.marker(
+                [23.979184, 120.557085],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_bf5d4eb79cdc6c7710e44798b692c6f5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2219186c4a0670af5515901a74831136 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_85c9dfd3ede8030c45dc1890c61e8f2e = $(`<div id="html_85c9dfd3ede8030c45dc1890c61e8f2e" style="width: 100.0%; height: 100.0%;">         <b>員林市員林國中活動中心</b><br>         類型: indoor<br>         最近測站: 彰化<br>         測站AQI: 68<br>         距離: 6.2 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_2219186c4a0670af5515901a74831136.setContent(html_85c9dfd3ede8030c45dc1890c61e8f2e);
+            
+        
+
+        marker_6593f36ce02521351032475d1cbe8b6c.bindPopup(popup_2219186c4a0670af5515901a74831136)
+        ;
+
+        
+    
+    
+                marker_6593f36ce02521351032475d1cbe8b6c.setIcon(icon_bf5d4eb79cdc6c7710e44798b692c6f5);
+            
+    
+            var marker_82753c37f17cf23463b36d973c1fca4d = L.marker(
+                [23.960059, 120.57921],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_ed4f1b286d4a7ef59910a038b6c2f678 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9db1c0e33931aae88d55d3a7dcad34e3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f1ced848df09e1a4bd0c7872d00f5a8f = $(`<div id="html_f1ced848df09e1a4bd0c7872d00f5a8f" style="width: 100.0%; height: 100.0%;">         <b>員林市員林國小</b><br>         類型: indoor<br>         最近測站: 彰化<br>         測站AQI: 68<br>         距離: 9.2 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_9db1c0e33931aae88d55d3a7dcad34e3.setContent(html_f1ced848df09e1a4bd0c7872d00f5a8f);
+            
+        
+
+        marker_82753c37f17cf23463b36d973c1fca4d.bindPopup(popup_9db1c0e33931aae88d55d3a7dcad34e3)
+        ;
+
+        
+    
+    
+                marker_82753c37f17cf23463b36d973c1fca4d.setIcon(icon_ed4f1b286d4a7ef59910a038b6c2f678);
+            
+    
+            var marker_8eb6df6dee2e8f6f4f63d4471df926ca = L.marker(
+                [24.119757, 120.667553],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_d084bdd3f0f0018a1916d2064bba9cb5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "tree",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_454ac71d1774bc8475a33ce29b6e45fd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_cf8379d659bb55610c5c4f148988f4e2 = $(`<div id="html_cf8379d659bb55610c5c4f148988f4e2" style="width: 100.0%; height: 100.0%;">         <b>健康公園</b><br>         類型: outdoor<br>         最近測站: 台中<br>         測站AQI: 72<br>         距離: 7.2 km<br>         風險等級: Warning         </div>`)[0];
+                popup_454ac71d1774bc8475a33ce29b6e45fd.setContent(html_cf8379d659bb55610c5c4f148988f4e2);
+            
+        
+
+        marker_8eb6df6dee2e8f6f4f63d4471df926ca.bindPopup(popup_454ac71d1774bc8475a33ce29b6e45fd)
+        ;
+
+        
+    
+    
+                marker_8eb6df6dee2e8f6f4f63d4471df926ca.setIcon(icon_d084bdd3f0f0018a1916d2064bba9cb5);
+            
+    
+            var marker_b08e8f965549fd0d56467e8fb5dbc681 = L.marker(
+                [22.68523, 120.49197],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_886aba81e576494f42fb434b7bd9b7c6 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_81fd9307be4dca193c0530bf687ee4a8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_73052b61c682061fa1b819eea5c020d2 = $(`<div id="html_73052b61c682061fa1b819eea5c020d2" style="width: 100.0%; height: 100.0%;">         <b>屏東市信義國小</b><br>         類型: indoor<br>         最近測站: 屏東<br>         測站AQI: 52<br>         距離: 20.6 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_81fd9307be4dca193c0530bf687ee4a8.setContent(html_73052b61c682061fa1b819eea5c020d2);
+            
+        
+
+        marker_b08e8f965549fd0d56467e8fb5dbc681.bindPopup(popup_81fd9307be4dca193c0530bf687ee4a8)
+        ;
+
+        
+    
+    
+                marker_b08e8f965549fd0d56467e8fb5dbc681.setIcon(icon_886aba81e576494f42fb434b7bd9b7c6);
+            
+    
+            var marker_6217547cd12d8be9eff601046b8c2aeb = L.marker(
+                [24.1112, 120.7305],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_52b10613fb64cdf478865fa0eced2048 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "question-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c97350913a6e13cc2380033b975e9b4e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_97299aa53a3edc486d550d8527045f62 = $(`<div id="html_97299aa53a3edc486d550d8527045f62" style="width: 100.0%; height: 100.0%;">         <b>光隆營區</b><br>         類型: unknown<br>         最近測站: 台中<br>         測站AQI: 72<br>         距離: 13.3 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_c97350913a6e13cc2380033b975e9b4e.setContent(html_97299aa53a3edc486d550d8527045f62);
+            
+        
+
+        marker_6217547cd12d8be9eff601046b8c2aeb.bindPopup(popup_c97350913a6e13cc2380033b975e9b4e)
+        ;
+
+        
+    
+    
+                marker_6217547cd12d8be9eff601046b8c2aeb.setIcon(icon_52b10613fb64cdf478865fa0eced2048);
+            
+    
+            var marker_73bb3f0f5188bb2648823b6dd8a2b7e4 = L.marker(
+                [24.068651, 120.613159],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_92a8fc71934ebd6feace8a5bc5127631 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c84c5091148f8b20b6bc776f12f7fe9e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e8e35dbb5cca4161a88dbf5124f14571 = $(`<div id="html_e8e35dbb5cca4161a88dbf5124f14571" style="width: 100.0%; height: 100.0%;">         <b>大快官藝文館</b><br>         類型: indoor<br>         最近測站: 台中<br>         測站AQI: 72<br>         距離: 3.7 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_c84c5091148f8b20b6bc776f12f7fe9e.setContent(html_e8e35dbb5cca4161a88dbf5124f14571);
+            
+        
+
+        marker_73bb3f0f5188bb2648823b6dd8a2b7e4.bindPopup(popup_c84c5091148f8b20b6bc776f12f7fe9e)
+        ;
+
+        
+    
+    
+                marker_73bb3f0f5188bb2648823b6dd8a2b7e4.setIcon(icon_92a8fc71934ebd6feace8a5bc5127631);
+            
+    
+            var marker_8ce5aced621d0918398be9ba3c5c747c = L.marker(
+                [24.08054, 120.589342],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_f3a1fc54dac54d87cafc1364203e9eb4 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0adcb15f1759e42ace6f610a0a01cf97 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d48fc021362642c26caa5ae62addc936 = $(`<div id="html_d48fc021362642c26caa5ae62addc936" style="width: 100.0%; height: 100.0%;">         <b>彰德國中勤學樓、育英樓穿堂</b><br>         類型: indoor<br>         最近測站: 台中<br>         測站AQI: 72<br>         距離: 2.4 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_0adcb15f1759e42ace6f610a0a01cf97.setContent(html_d48fc021362642c26caa5ae62addc936);
+            
+        
+
+        marker_8ce5aced621d0918398be9ba3c5c747c.bindPopup(popup_0adcb15f1759e42ace6f610a0a01cf97)
+        ;
+
+        
+    
+    
+                marker_8ce5aced621d0918398be9ba3c5c747c.setIcon(icon_f3a1fc54dac54d87cafc1364203e9eb4);
+            
+    
+            var marker_05116e79d5298778437b8ca944bb0d10 = L.marker(
+                [24.070873, 120.551727],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_a1781e57b2359e84e43ca3f8d368b9c1 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f575a191116f204f66040c73e0579042 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_dd03201d40b0c1a38b31032440b814b5 = $(`<div id="html_dd03201d40b0c1a38b31032440b814b5" style="width: 100.0%; height: 100.0%;">         <b>介壽社區活動中心</b><br>         類型: indoor<br>         最近測站: 台中<br>         測站AQI: 72<br>         距離: 5.9 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_f575a191116f204f66040c73e0579042.setContent(html_dd03201d40b0c1a38b31032440b814b5);
+            
+        
+
+        marker_05116e79d5298778437b8ca944bb0d10.bindPopup(popup_f575a191116f204f66040c73e0579042)
+        ;
+
+        
+    
+    
+                marker_05116e79d5298778437b8ca944bb0d10.setIcon(icon_a1781e57b2359e84e43ca3f8d368b9c1);
+            
+    
+            var marker_cc28b606edbea52f8d53e4b19ce85249 = L.marker(
+                [24.092292, 120.568089],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_f0831c9df9f842863ebac390dbc9c31b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_99cbe12e9c11ea7b45e6af56409a0199 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b740398ffc88f4bc0ae54a45473f050e = $(`<div id="html_b740398ffc88f4bc0ae54a45473f050e" style="width: 100.0%; height: 100.0%;">         <b>國聖國小</b><br>         類型: indoor<br>         最近測站: 台中<br>         測站AQI: 72<br>         距離: 3.4 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_99cbe12e9c11ea7b45e6af56409a0199.setContent(html_b740398ffc88f4bc0ae54a45473f050e);
+            
+        
+
+        marker_cc28b606edbea52f8d53e4b19ce85249.bindPopup(popup_99cbe12e9c11ea7b45e6af56409a0199)
+        ;
+
+        
+    
+    
+                marker_cc28b606edbea52f8d53e4b19ce85249.setIcon(icon_f0831c9df9f842863ebac390dbc9c31b);
+            
+    
+            var marker_4913d97f2bab48712567d2f08e394125 = L.marker(
+                [24.058558, 120.614942],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_baa92a97dd2611408e775ce8ba08821f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5dd19db42727aebd1dfae9f905c7e4cf = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_cd8e373fe76f69f7015387f8577ccc1e = $(`<div id="html_cd8e373fe76f69f7015387f8577ccc1e" style="width: 100.0%; height: 100.0%;">         <b>石牌國小</b><br>         類型: indoor<br>         最近測站: 台中<br>         測站AQI: 72<br>         距離: 4.9 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_5dd19db42727aebd1dfae9f905c7e4cf.setContent(html_cd8e373fe76f69f7015387f8577ccc1e);
+            
+        
+
+        marker_4913d97f2bab48712567d2f08e394125.bindPopup(popup_5dd19db42727aebd1dfae9f905c7e4cf)
+        ;
+
+        
+    
+    
+                marker_4913d97f2bab48712567d2f08e394125.setIcon(icon_baa92a97dd2611408e775ce8ba08821f);
+            
+    
+            var marker_43a3a4140157335751926ef423002e73 = L.marker(
+                [24.10378, 120.547944],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_81b1fe3bcd538b821c6bd611a32066ad = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9063b70c4e884080662e36ca60d6820b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_510642acfd240aa0000c4cc6d3d63820 = $(`<div id="html_510642acfd240aa0000c4cc6d3d63820" style="width: 100.0%; height: 100.0%;">         <b>茄苳社區活動中心</b><br>         類型: indoor<br>         最近測站: 台中<br>         測站AQI: 72<br>         距離: 5.3 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_9063b70c4e884080662e36ca60d6820b.setContent(html_510642acfd240aa0000c4cc6d3d63820);
+            
+        
+
+        marker_43a3a4140157335751926ef423002e73.bindPopup(popup_9063b70c4e884080662e36ca60d6820b)
+        ;
+
+        
+    
+    
+                marker_43a3a4140157335751926ef423002e73.setIcon(icon_81b1fe3bcd538b821c6bd611a32066ad);
+            
+    
+            var marker_73d9e5ad45702ae272f5d865d9e2495c = L.marker(
+                [24.085743, 120.604547],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_940dbb047056aa81c3d534ff9322e364 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_844c8ab21f85091944325b820bf61906 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_85e769b7723795b16bea5547b0697559 = $(`<div id="html_85e769b7723795b16bea5547b0697559" style="width: 100.0%; height: 100.0%;">         <b>三民國小</b><br>         類型: indoor<br>         最近測站: 台中<br>         測站AQI: 72<br>         距離: 1.7 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_844c8ab21f85091944325b820bf61906.setContent(html_85e769b7723795b16bea5547b0697559);
+            
+        
+
+        marker_73d9e5ad45702ae272f5d865d9e2495c.bindPopup(popup_844c8ab21f85091944325b820bf61906)
+        ;
+
+        
+    
+    
+                marker_73d9e5ad45702ae272f5d865d9e2495c.setIcon(icon_940dbb047056aa81c3d534ff9322e364);
+            
+    
+            var marker_b62c684dd97a3d9b5218346122fcf232 = L.marker(
+                [24.068206, 120.529851],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_bb8922c2f1d1a0a78f6fe83e7f287b37 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3f0957c3f500cad4d0dc0e1ec88af030 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1b528844a12d4795e5edbbd03890ed47 = $(`<div id="html_1b528844a12d4795e5edbbd03890ed47" style="width: 100.0%; height: 100.0%;">         <b>南北管戲曲音樂館</b><br>         類型: indoor<br>         最近測站: 台中<br>         測站AQI: 72<br>         距離: 8.0 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_3f0957c3f500cad4d0dc0e1ec88af030.setContent(html_1b528844a12d4795e5edbbd03890ed47);
+            
+        
+
+        marker_b62c684dd97a3d9b5218346122fcf232.bindPopup(popup_3f0957c3f500cad4d0dc0e1ec88af030)
+        ;
+
+        
+    
+    
+                marker_b62c684dd97a3d9b5218346122fcf232.setIcon(icon_bb8922c2f1d1a0a78f6fe83e7f287b37);
+            
+    
+            var marker_d0581baef4660f87261049aaa5f0ecf4 = L.marker(
+                [24.081368, 120.597531],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_7e3daba5c102c99f6435a65a7510a68a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b6dd4414cee51e8840d74318cc903b12 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_46475c0c5be37c34f1fb6eba228aa93d = $(`<div id="html_46475c0c5be37c34f1fb6eba228aa93d" style="width: 100.0%; height: 100.0%;">         <b>牛埔社區活動中心</b><br>         類型: indoor<br>         最近測站: 台中<br>         測站AQI: 72<br>         距離: 2.1 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_b6dd4414cee51e8840d74318cc903b12.setContent(html_46475c0c5be37c34f1fb6eba228aa93d);
+            
+        
+
+        marker_d0581baef4660f87261049aaa5f0ecf4.bindPopup(popup_b6dd4414cee51e8840d74318cc903b12)
+        ;
+
+        
+    
+    
+                marker_d0581baef4660f87261049aaa5f0ecf4.setIcon(icon_7e3daba5c102c99f6435a65a7510a68a);
+            
+    
+            var marker_250f5d09732a0618d7e91d1e6d9f10ed = L.marker(
+                [24.072547, 120.559047],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_5046176abdb26e1ec2cf571381f0b8bc = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4fadd4b03f540ad66ab07b2a0245f49a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9376ca844e58b94d17a90d13261f57e2 = $(`<div id="html_9376ca844e58b94d17a90d13261f57e2" style="width: 100.0%; height: 100.0%;">         <b>桃源社區活動中心</b><br>         類型: indoor<br>         最近測站: 台中<br>         測站AQI: 72<br>         距離: 5.2 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_4fadd4b03f540ad66ab07b2a0245f49a.setContent(html_9376ca844e58b94d17a90d13261f57e2);
+            
+        
+
+        marker_250f5d09732a0618d7e91d1e6d9f10ed.bindPopup(popup_4fadd4b03f540ad66ab07b2a0245f49a)
+        ;
+
+        
+    
+    
+                marker_250f5d09732a0618d7e91d1e6d9f10ed.setIcon(icon_5046176abdb26e1ec2cf571381f0b8bc);
+            
+    
+            var marker_a9e6a0c2702490eb6dd0f08a86fdbc92 = L.marker(
+                [24.056604, 120.533189],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_96ecff400e607af3ab24cab986548662 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_293be2e0e253581cbc56f72cfd11a23d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1a6557b16b6c2995362258c6014b02d8 = $(`<div id="html_1a6557b16b6c2995362258c6014b02d8" style="width: 100.0%; height: 100.0%;">         <b>南興社區活動中心</b><br>         類型: indoor<br>         最近測站: 彰化<br>         測站AQI: 68<br>         距離: 7.1 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_293be2e0e253581cbc56f72cfd11a23d.setContent(html_1a6557b16b6c2995362258c6014b02d8);
+            
+        
+
+        marker_a9e6a0c2702490eb6dd0f08a86fdbc92.bindPopup(popup_293be2e0e253581cbc56f72cfd11a23d)
+        ;
+
+        
+    
+    
+                marker_a9e6a0c2702490eb6dd0f08a86fdbc92.setIcon(icon_96ecff400e607af3ab24cab986548662);
+            
+    
+            var marker_46378d5bfc65b630e034b558e41058fe = L.marker(
+                [24.068422, 120.612013],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_12f7afdb9473673fdd219039494f1d72 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_df6ce4ed1010e4c1fab4c87e510be349 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c9368c36e9bd7860afaf520db7e9204e = $(`<div id="html_c9368c36e9bd7860afaf520db7e9204e" style="width: 100.0%; height: 100.0%;">         <b>快官社區活動中心</b><br>         類型: indoor<br>         最近測站: 台中<br>         測站AQI: 72<br>         距離: 3.7 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_df6ce4ed1010e4c1fab4c87e510be349.setContent(html_c9368c36e9bd7860afaf520db7e9204e);
+            
+        
+
+        marker_46378d5bfc65b630e034b558e41058fe.bindPopup(popup_df6ce4ed1010e4c1fab4c87e510be349)
+        ;
+
+        
+    
+    
+                marker_46378d5bfc65b630e034b558e41058fe.setIcon(icon_12f7afdb9473673fdd219039494f1d72);
+            
+    
+            var marker_61bbe8d4f8811f969a998b49b59b3ba2 = L.marker(
+                [24.082668, 120.571394],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_9aa53bdeeb771c33d65020881284b013 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5b74a1239d0aa87bd581960f6fed2043 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_76c126280b09dec86aea9a9356612869 = $(`<div id="html_76c126280b09dec86aea9a9356612869" style="width: 100.0%; height: 100.0%;">         <b>福山社區活動中心</b><br>         類型: indoor<br>         最近測站: 台中<br>         測站AQI: 72<br>         距離: 3.5 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_5b74a1239d0aa87bd581960f6fed2043.setContent(html_76c126280b09dec86aea9a9356612869);
+            
+        
+
+        marker_61bbe8d4f8811f969a998b49b59b3ba2.bindPopup(popup_5b74a1239d0aa87bd581960f6fed2043)
+        ;
+
+        
+    
+    
+                marker_61bbe8d4f8811f969a998b49b59b3ba2.setIcon(icon_9aa53bdeeb771c33d65020881284b013);
+            
+    
+            var marker_c0e1c33a3b1b274a9d6d29f5707e94f4 = L.marker(
+                [24.059306, 120.538252],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_943408b71f24120ca61eace01cf9d043 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_411b5fa8c634316b6a17e154d0790552 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c99cf2daef830684fb7bf230373fe09e = $(`<div id="html_c99cf2daef830684fb7bf230373fe09e" style="width: 100.0%; height: 100.0%;">         <b>延和社區活動中心</b><br>         類型: indoor<br>         最近測站: 彰化<br>         測站AQI: 68<br>         距離: 7.7 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_411b5fa8c634316b6a17e154d0790552.setContent(html_c99cf2daef830684fb7bf230373fe09e);
+            
+        
+
+        marker_c0e1c33a3b1b274a9d6d29f5707e94f4.bindPopup(popup_411b5fa8c634316b6a17e154d0790552)
+        ;
+
+        
+    
+    
+                marker_c0e1c33a3b1b274a9d6d29f5707e94f4.setIcon(icon_943408b71f24120ca61eace01cf9d043);
+            
+    
+            var marker_6f9d6f6205c20d1139f4e4d56fb7b105 = L.marker(
+                [24.092496, 120.55168],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_6ef11ab71270a07b246540eca5bb1518 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_544dbd58516d6170b038da0aad78055d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8e7e7c9bf0bc168aaed892bd4c3a1c88 = $(`<div id="html_8e7e7c9bf0bc168aaed892bd4c3a1c88" style="width: 100.0%; height: 100.0%;">         <b>泰和國小</b><br>         類型: indoor<br>         最近測站: 台中<br>         測站AQI: 72<br>         距離: 5.0 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_544dbd58516d6170b038da0aad78055d.setContent(html_8e7e7c9bf0bc168aaed892bd4c3a1c88);
+            
+        
+
+        marker_6f9d6f6205c20d1139f4e4d56fb7b105.bindPopup(popup_544dbd58516d6170b038da0aad78055d)
+        ;
+
+        
+    
+    
+                marker_6f9d6f6205c20d1139f4e4d56fb7b105.setIcon(icon_6ef11ab71270a07b246540eca5bb1518);
+            
+    
+            var marker_2098b0abe7757deeb8eca5d15d6004d1 = L.marker(
+                [24.059274, 120.538251],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_0d715c559378cabacf389eb481b6bc81 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_46555906abff1d6306068cb845574015 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a767774d69e27df41e335f796aaaa991 = $(`<div id="html_a767774d69e27df41e335f796aaaa991" style="width: 100.0%; height: 100.0%;">         <b>彰興國中</b><br>         類型: indoor<br>         最近測站: 彰化<br>         測站AQI: 68<br>         距離: 7.7 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_46555906abff1d6306068cb845574015.setContent(html_a767774d69e27df41e335f796aaaa991);
+            
+        
+
+        marker_2098b0abe7757deeb8eca5d15d6004d1.bindPopup(popup_46555906abff1d6306068cb845574015)
+        ;
+
+        
+    
+    
+                marker_2098b0abe7757deeb8eca5d15d6004d1.setIcon(icon_0d715c559378cabacf389eb481b6bc81);
+            
+    
+            var marker_33b3249b879222f6390530ed64619164 = L.marker(
+                [24.062723, 120.52814],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_b537ffc26cd305861cd6a2f6086b5430 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_658a0ad16d09dfae10490d21868fdb0c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_96e6fc35bdb5176814002c585ea0494e = $(`<div id="html_96e6fc35bdb5176814002c585ea0494e" style="width: 100.0%; height: 100.0%;">         <b>信義國中小</b><br>         類型: indoor<br>         最近測站: 彰化<br>         測站AQI: 68<br>         距離: 7.5 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_658a0ad16d09dfae10490d21868fdb0c.setContent(html_96e6fc35bdb5176814002c585ea0494e);
+            
+        
+
+        marker_33b3249b879222f6390530ed64619164.bindPopup(popup_658a0ad16d09dfae10490d21868fdb0c)
+        ;
+
+        
+    
+    
+                marker_33b3249b879222f6390530ed64619164.setIcon(icon_b537ffc26cd305861cd6a2f6086b5430);
+            
+    
+            var marker_8ae75e597c4bfd0c5b512b4a8b1ecdd4 = L.marker(
+                [24.099707, 120.492521],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_8fc21ae0d61d9418ef5be991cd90b4d4 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_fd8d1d6b207e56066a5c1839049c00c6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1dd89059c0dc06a8c24bd5cb7df103a3 = $(`<div id="html_1dd89059c0dc06a8c24bd5cb7df103a3" style="width: 100.0%; height: 100.0%;">         <b>雅溝社區活動中心</b><br>         類型: indoor<br>         最近測站: 台中<br>         測站AQI: 72<br>         距離: 10.9 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_fd8d1d6b207e56066a5c1839049c00c6.setContent(html_1dd89059c0dc06a8c24bd5cb7df103a3);
+            
+        
+
+        marker_8ae75e597c4bfd0c5b512b4a8b1ecdd4.bindPopup(popup_fd8d1d6b207e56066a5c1839049c00c6)
+        ;
+
+        
+    
+    
+                marker_8ae75e597c4bfd0c5b512b4a8b1ecdd4.setIcon(icon_8fc21ae0d61d9418ef5be991cd90b4d4);
+            
+    
+            var marker_b29fc9216e909ab22c8685e94fadd0d2 = L.marker(
+                [21.201237, 120.237198],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_642914d4d7c45498f6d6663097394dff = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_cebd8adcaea1d7df5db968e43438ba71 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_00969b6121eeb036413e067a95bac482 = $(`<div id="html_00969b6121eeb036413e067a95bac482" style="width: 100.0%; height: 100.0%;">         <b>介達國小 Jieda Elementary School</b><br>         類型: indoor<br>         最近測站: 屏東<br>         測站AQI: 52<br>         距離: 146.9 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_cebd8adcaea1d7df5db968e43438ba71.setContent(html_00969b6121eeb036413e067a95bac482);
+            
+        
+
+        marker_b29fc9216e909ab22c8685e94fadd0d2.bindPopup(popup_cebd8adcaea1d7df5db968e43438ba71)
+        ;
+
+        
+    
+    
+                marker_b29fc9216e909ab22c8685e94fadd0d2.setIcon(icon_642914d4d7c45498f6d6663097394dff);
+            
+    
+            var marker_67818a92a898645bf10a03df5c914322 = L.marker(
+                [21.9002, 121.0376],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_3543ad417002f3273fab4fb0dd3b6eca = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7791128d0dfafa1d5b9373f5a149d1e1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1371c3b94bfbe25b23cb45c46c45dff0 = $(`<div id="html_1371c3b94bfbe25b23cb45c46c45dff0" style="width: 100.0%; height: 100.0%;">         <b>湖口鄉信勢國小禮堂</b><br>         類型: indoor<br>         最近測站: 屏東<br>         測站AQI: 52<br>         距離: 86.7 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_7791128d0dfafa1d5b9373f5a149d1e1.setContent(html_1371c3b94bfbe25b23cb45c46c45dff0);
+            
+        
+
+        marker_67818a92a898645bf10a03df5c914322.bindPopup(popup_7791128d0dfafa1d5b9373f5a149d1e1)
+        ;
+
+        
+    
+    
+                marker_67818a92a898645bf10a03df5c914322.setIcon(icon_3543ad417002f3273fab4fb0dd3b6eca);
+            
+    
+            var marker_519c1f1dfe4637965a684b226f825d04 = L.marker(
+                [21.9912, 120.8271],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_67d25fc4cacdc0449841df4112f85f89 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_90e122402fcf73ad4f75444296b55ed3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f7d8d9c8510cc11a3c25a22c59841d6a = $(`<div id="html_f7d8d9c8510cc11a3c25a22c59841d6a" style="width: 100.0%; height: 100.0%;">         <b>港口社區活動中心</b><br>         類型: indoor<br>         最近測站: 屏東<br>         測站AQI: 52<br>         距離: 65.8 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_90e122402fcf73ad4f75444296b55ed3.setContent(html_f7d8d9c8510cc11a3c25a22c59841d6a);
+            
+        
+
+        marker_519c1f1dfe4637965a684b226f825d04.bindPopup(popup_90e122402fcf73ad4f75444296b55ed3)
+        ;
+
+        
+    
+    
+                marker_519c1f1dfe4637965a684b226f825d04.setIcon(icon_67d25fc4cacdc0449841df4112f85f89);
+            
+    
+            var marker_e6ee742fee8c07736f7c2e469d4da774 = L.marker(
+                [22.0031, 120.7475],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_f61f13cf072f7cce45a816a90842be78 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_95f83b05759bc9b8451bc6762f7ff866 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_22d97eaaaf6408e8ecd8801603e98f30 = $(`<div id="html_22d97eaaaf6408e8ecd8801603e98f30" style="width: 100.0%; height: 100.0%;">         <b>恆春國中收容所</b><br>         類型: indoor<br>         最近測站: 屏東<br>         測站AQI: 52<br>         距離: 60.8 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_95f83b05759bc9b8451bc6762f7ff866.setContent(html_22d97eaaaf6408e8ecd8801603e98f30);
+            
+        
+
+        marker_e6ee742fee8c07736f7c2e469d4da774.bindPopup(popup_95f83b05759bc9b8451bc6762f7ff866)
+        ;
+
+        
+    
+    
+                marker_e6ee742fee8c07736f7c2e469d4da774.setIcon(icon_f61f13cf072f7cce45a816a90842be78);
+            
+    
+            var marker_3dff9a98f0acf59d6eb3e822bf1b093f = L.marker(
+                [22.0038, 120.7474],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_74ae168fcbd4b161f278c7ae790ce2d0 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "question-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_501f6d49e9bcda39c7f7717de039275a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e760b1480de2a77ca37a47140660fe9a = $(`<div id="html_e760b1480de2a77ca37a47140660fe9a" style="width: 100.0%; height: 100.0%;">         <b>恆春鎮公所</b><br>         類型: unknown<br>         最近測站: 屏東<br>         測站AQI: 52<br>         距離: 60.8 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_501f6d49e9bcda39c7f7717de039275a.setContent(html_e760b1480de2a77ca37a47140660fe9a);
+            
+        
+
+        marker_3dff9a98f0acf59d6eb3e822bf1b093f.bindPopup(popup_501f6d49e9bcda39c7f7717de039275a)
+        ;
+
+        
+    
+    
+                marker_3dff9a98f0acf59d6eb3e822bf1b093f.setIcon(icon_74ae168fcbd4b161f278c7ae790ce2d0);
+            
+    
+            var marker_015532e191f186fba86616e78abd8f44 = L.marker(
+                [22.0052, 120.8092],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_7072e51a3b02ea1fe41f7eb05e991363 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3759a9e8592ff8674f0cda80584714c5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a43008d5bef5197ab838e2d16efc5101 = $(`<div id="html_a43008d5bef5197ab838e2d16efc5101" style="width: 100.0%; height: 100.0%;">         <b>永靖社區活動中心</b><br>         類型: indoor<br>         最近測站: 屏東<br>         測站AQI: 52<br>         距離: 63.6 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_3759a9e8592ff8674f0cda80584714c5.setContent(html_a43008d5bef5197ab838e2d16efc5101);
+            
+        
+
+        marker_015532e191f186fba86616e78abd8f44.bindPopup(popup_3759a9e8592ff8674f0cda80584714c5)
+        ;
+
+        
+    
+    
+                marker_015532e191f186fba86616e78abd8f44.setIcon(icon_7072e51a3b02ea1fe41f7eb05e991363);
+            
+    
+            var marker_4d6a53d1a637eb86a24315c713475776 = L.marker(
+                [22.005679, 120.817377],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_dc30afc691e684fa711c0f53e072eb57 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "question-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_bdcabecac9709b3868c597d2677a22e0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a8742d9e3d9993ac4486f978c586e036 = $(`<div id="html_a8742d9e3d9993ac4486f978c586e036" style="width: 100.0%; height: 100.0%;">         <b>永港國民小學</b><br>         類型: unknown<br>         最近測站: 屏東<br>         測站AQI: 52<br>         距離: 63.9 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_bdcabecac9709b3868c597d2677a22e0.setContent(html_a8742d9e3d9993ac4486f978c586e036);
+            
+        
+
+        marker_4d6a53d1a637eb86a24315c713475776.bindPopup(popup_bdcabecac9709b3868c597d2677a22e0)
+        ;
+
+        
+    
+    
+                marker_4d6a53d1a637eb86a24315c713475776.setIcon(icon_dc30afc691e684fa711c0f53e072eb57);
+            
+    
+            var marker_30573e3acd206a96599d891ffbcfad2a = L.marker(
+                [22.0064, 120.7466],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_fb46936ef87db26c70237eeec309a219 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5662434f223f95eee5109dfb0f8f97f2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_79616d4421ef68a5f870691bb0b8551b = $(`<div id="html_79616d4421ef68a5f870691bb0b8551b" style="width: 100.0%; height: 100.0%;">         <b>恒春國小收容所</b><br>         類型: indoor<br>         最近測站: 屏東<br>         測站AQI: 52<br>         距離: 60.5 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_5662434f223f95eee5109dfb0f8f97f2.setContent(html_79616d4421ef68a5f870691bb0b8551b);
+            
+        
+
+        marker_30573e3acd206a96599d891ffbcfad2a.bindPopup(popup_5662434f223f95eee5109dfb0f8f97f2)
+        ;
+
+        
+    
+    
+                marker_30573e3acd206a96599d891ffbcfad2a.setIcon(icon_fb46936ef87db26c70237eeec309a219);
+            
+    
+            var marker_f606601519023eef927e5c88cf9e18f0 = L.marker(
+                [22.0087, 120.7442],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_b3cfb20865453751ad4e3a5ad167cf0a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a8f1c96d12f82222c2d228f2791da12f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5fafdfee25862130be31d503a47edbc6 = $(`<div id="html_5fafdfee25862130be31d503a47edbc6" style="width: 100.0%; height: 100.0%;">         <b>僑勇國小收容所</b><br>         類型: indoor<br>         最近測站: 屏東<br>         測站AQI: 52<br>         距離: 60.1 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_a8f1c96d12f82222c2d228f2791da12f.setContent(html_5fafdfee25862130be31d503a47edbc6);
+            
+        
+
+        marker_f606601519023eef927e5c88cf9e18f0.bindPopup(popup_a8f1c96d12f82222c2d228f2791da12f)
+        ;
+
+        
+    
+    
+                marker_f606601519023eef927e5c88cf9e18f0.setIcon(icon_b3cfb20865453751ad4e3a5ad167cf0a);
+            
+    
+            var marker_09a2ce40ab359f7c827a63829c0b6a91 = L.marker(
+                [22.020382, 120.838101],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_a4404d25ab9aa0ba2fa022e5f6afe767 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "question-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_08249cf9305051c016f78414a25eebe5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_de46b0693b7247c27b5c99c0cbd60776 = $(`<div id="html_de46b0693b7247c27b5c99c0cbd60776" style="width: 100.0%; height: 100.0%;">         <b>滿州國民小學</b><br>         類型: unknown<br>         最近測站: 屏東<br>         測站AQI: 52<br>         距離: 63.7 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_08249cf9305051c016f78414a25eebe5.setContent(html_de46b0693b7247c27b5c99c0cbd60776);
+            
+        
+
+        marker_09a2ce40ab359f7c827a63829c0b6a91.bindPopup(popup_08249cf9305051c016f78414a25eebe5)
+        ;
+
+        
+    
+    
+                marker_09a2ce40ab359f7c827a63829c0b6a91.setIcon(icon_a4404d25ab9aa0ba2fa022e5f6afe767);
+            
+    
+            var marker_9dfdf30c2b39fab9949a8fb5a543661e = L.marker(
+                [22.0209, 120.8386],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_a3c3e757dc0631cd4e9387af841eee42 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "question-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_25a14037cde38dc45cf32e98b2024127 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0e55613ebabe02b221d75c272a22ef30 = $(`<div id="html_0e55613ebabe02b221d75c272a22ef30" style="width: 100.0%; height: 100.0%;">         <b>屏東縣滿州鄉公所</b><br>         類型: unknown<br>         最近測站: 屏東<br>         測站AQI: 52<br>         距離: 63.7 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_25a14037cde38dc45cf32e98b2024127.setContent(html_0e55613ebabe02b221d75c272a22ef30);
+            
+        
+
+        marker_9dfdf30c2b39fab9949a8fb5a543661e.bindPopup(popup_25a14037cde38dc45cf32e98b2024127)
+        ;
+
+        
+    
+    
+                marker_9dfdf30c2b39fab9949a8fb5a543661e.setIcon(icon_a3c3e757dc0631cd4e9387af841eee42);
+            
+    
+            var marker_516dcf403549c591a636f296be6465ff = L.marker(
+                [22.0211, 121.5546],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_bcfeb7c0c02beec2f12a7943b835f248 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b5f03d87a0dc2f31ac998969ac53997f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e4f26bc92c4ded28472f0a88d2bfc2c9 = $(`<div id="html_e4f26bc92c4ded28472f0a88d2bfc2c9" style="width: 100.0%; height: 100.0%;">         <b>舊蘭嶼國小</b><br>         類型: indoor<br>         最近測站: 台東<br>         測站AQI: 40<br>         距離: 98.4 km<br>         風險等級: Low Risk         </div>`)[0];
+                popup_b5f03d87a0dc2f31ac998969ac53997f.setContent(html_e4f26bc92c4ded28472f0a88d2bfc2c9);
+            
+        
+
+        marker_516dcf403549c591a636f296be6465ff.bindPopup(popup_b5f03d87a0dc2f31ac998969ac53997f)
+        ;
+
+        
+    
+    
+                marker_516dcf403549c591a636f296be6465ff.setIcon(icon_bcfeb7c0c02beec2f12a7943b835f248);
+            
+    
+            var marker_d10d0dba53cd781e9cdf82ba95b64dd1 = L.marker(
+                [22.0233, 120.8371],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_1b58de49987c64f689bebf7cd5c8f8a8 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4d0c8b4a7ea2163621c5e036e0b5df7d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_241060b4b4ca4640c9dd21aa3a4addc6 = $(`<div id="html_241060b4b4ca4640c9dd21aa3a4addc6" style="width: 100.0%; height: 100.0%;">         <b>滿州社區活動中心</b><br>         類型: indoor<br>         最近測站: 屏東<br>         測站AQI: 52<br>         距離: 63.3 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_4d0c8b4a7ea2163621c5e036e0b5df7d.setContent(html_241060b4b4ca4640c9dd21aa3a4addc6);
+            
+        
+
+        marker_d10d0dba53cd781e9cdf82ba95b64dd1.bindPopup(popup_4d0c8b4a7ea2163621c5e036e0b5df7d)
+        ;
+
+        
+    
+    
+                marker_d10d0dba53cd781e9cdf82ba95b64dd1.setIcon(icon_1b58de49987c64f689bebf7cd5c8f8a8);
+            
+    
+            var marker_6b55146c7f5f6f4f245e0433facdf8e7 = L.marker(
+                [22.0243, 120.8377],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_fe56b0cc8970ad04064757947219388b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f87289dd80a71f9aef8759a18cc1337f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4b75b8c082e91d180df8d89241ffdc6a = $(`<div id="html_4b75b8c082e91d180df8d89241ffdc6a" style="width: 100.0%; height: 100.0%;">         <b>屏東縣滿州鄉圖書館</b><br>         類型: indoor<br>         最近測站: 屏東<br>         測站AQI: 52<br>         距離: 63.3 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_f87289dd80a71f9aef8759a18cc1337f.setContent(html_4b75b8c082e91d180df8d89241ffdc6a);
+            
+        
+
+        marker_6b55146c7f5f6f4f245e0433facdf8e7.bindPopup(popup_f87289dd80a71f9aef8759a18cc1337f)
+        ;
+
+        
+    
+    
+                marker_6b55146c7f5f6f4f245e0433facdf8e7.setIcon(icon_fe56b0cc8970ad04064757947219388b);
+            
+    
+            var marker_445783957c94bcc5821404a395692a33 = L.marker(
+                [22.024499, 120.839695],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_e89203c0a3a5758db11aa816dfe8388c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "question-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3f2e53c32eb32cc2bf27eabfea239adc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_17eb9743819a0f79002c7ef49b146fe8 = $(`<div id="html_17eb9743819a0f79002c7ef49b146fe8" style="width: 100.0%; height: 100.0%;">         <b>滿州國民中學</b><br>         類型: unknown<br>         最近測站: 屏東<br>         測站AQI: 52<br>         距離: 63.4 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_3f2e53c32eb32cc2bf27eabfea239adc.setContent(html_17eb9743819a0f79002c7ef49b146fe8);
+            
+        
+
+        marker_445783957c94bcc5821404a395692a33.bindPopup(popup_3f2e53c32eb32cc2bf27eabfea239adc)
+        ;
+
+        
+    
+    
+                marker_445783957c94bcc5821404a395692a33.setIcon(icon_e89203c0a3a5758db11aa816dfe8388c);
+            
+    
+            var marker_b5ca7f306652715bfe3c86c6b6a6f48c = L.marker(
+                [22.026, 121.539],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_ba3cb7faa4a6e4e1406bd9e6cbbba019 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d8708c65c75f4994cf9a868264a72976 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_189bc5911260084e9f6223534c3e8086 = $(`<div id="html_189bc5911260084e9f6223534c3e8086" style="width: 100.0%; height: 100.0%;">         <b>蘭恩活動中心</b><br>         類型: indoor<br>         最近測站: 台東<br>         測站AQI: 40<br>         距離: 97.2 km<br>         風險等級: Low Risk         </div>`)[0];
+                popup_d8708c65c75f4994cf9a868264a72976.setContent(html_189bc5911260084e9f6223534c3e8086);
+            
+        
+
+        marker_b5ca7f306652715bfe3c86c6b6a6f48c.bindPopup(popup_d8708c65c75f4994cf9a868264a72976)
+        ;
+
+        
+    
+    
+                marker_b5ca7f306652715bfe3c86c6b6a6f48c.setIcon(icon_ba3cb7faa4a6e4e1406bd9e6cbbba019);
+            
+    
+            var marker_7693e55b84f325b2d25041dd2d47f7a4 = L.marker(
+                [22.0302, 121.5266],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_7833e36239e07f4e204eb55c35449298 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "question-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f8916b7aed8a127315462e3d4188acc3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_41738ba53cf915a26488b3cc01b2001f = $(`<div id="html_41738ba53cf915a26488b3cc01b2001f" style="width: 100.0%; height: 100.0%;">         <b>蘭嶼國民小學</b><br>         類型: unknown<br>         最近測站: 台東<br>         測站AQI: 40<br>         距離: 96.2 km<br>         風險等級: Low Risk         </div>`)[0];
+                popup_f8916b7aed8a127315462e3d4188acc3.setContent(html_41738ba53cf915a26488b3cc01b2001f);
+            
+        
+
+        marker_7693e55b84f325b2d25041dd2d47f7a4.bindPopup(popup_f8916b7aed8a127315462e3d4188acc3)
+        ;
+
+        
+    
+    
+                marker_7693e55b84f325b2d25041dd2d47f7a4.setIcon(icon_7833e36239e07f4e204eb55c35449298);
+            
+    
+            var marker_c7b5d225c7a358ac89fe20e5140ca723 = L.marker(
+                [22.0377, 120.8335],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_730d6b6d52d617c246ddbd1da5c177dc = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0cecfbef85a5fda06038ad327c6715a4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b4b748be1ebfb6303a5457e6c5fcdde8 = $(`<div id="html_b4b748be1ebfb6303a5457e6c5fcdde8" style="width: 100.0%; height: 100.0%;">         <b>響林活動中心</b><br>         類型: indoor<br>         最近測站: 屏東<br>         測站AQI: 52<br>         距離: 61.8 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_0cecfbef85a5fda06038ad327c6715a4.setContent(html_b4b748be1ebfb6303a5457e6c5fcdde8);
+            
+        
+
+        marker_c7b5d225c7a358ac89fe20e5140ca723.bindPopup(popup_0cecfbef85a5fda06038ad327c6715a4)
+        ;
+
+        
+    
+    
+                marker_c7b5d225c7a358ac89fe20e5140ca723.setIcon(icon_730d6b6d52d617c246ddbd1da5c177dc);
+            
+    
+            var marker_23d6d7e7d0fd0e8e372950613585ae00 = L.marker(
+                [22.0453, 121.5176],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_0b3c0c78dbf4c622039fca00a1de2cdd = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "question-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3de91495f02a19c8bfe8e3eb1e152853 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_06e2bad985d6cf6fcc091a7b8d5d44fd = $(`<div id="html_06e2bad985d6cf6fcc091a7b8d5d44fd" style="width: 100.0%; height: 100.0%;">         <b>椰油國民小學</b><br>         類型: unknown<br>         最近測站: 台東<br>         測站AQI: 40<br>         距離: 94.3 km<br>         風險等級: Low Risk         </div>`)[0];
+                popup_3de91495f02a19c8bfe8e3eb1e152853.setContent(html_06e2bad985d6cf6fcc091a7b8d5d44fd);
+            
+        
+
+        marker_23d6d7e7d0fd0e8e372950613585ae00.bindPopup(popup_3de91495f02a19c8bfe8e3eb1e152853)
+        ;
+
+        
+    
+    
+                marker_23d6d7e7d0fd0e8e372950613585ae00.setIcon(icon_0b3c0c78dbf4c622039fca00a1de2cdd);
+            
+    
+            var marker_3a56a6f619086c9fbca20f6d628327a9 = L.marker(
+                [22.0494, 121.5126],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_29265d42189beb2b9dfc5da35b198ac7 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "question-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_62052e93c47a0d69e258ce07fb78ee98 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_78d5832aee98233e56f56ed06efb4c68 = $(`<div id="html_78d5832aee98233e56f56ed06efb4c68" style="width: 100.0%; height: 100.0%;">         <b>蘭嶼完全高級中學</b><br>         類型: unknown<br>         最近測站: 台東<br>         測站AQI: 40<br>         距離: 93.6 km<br>         風險等級: Low Risk         </div>`)[0];
+                popup_62052e93c47a0d69e258ce07fb78ee98.setContent(html_78d5832aee98233e56f56ed06efb4c68);
+            
+        
+
+        marker_3a56a6f619086c9fbca20f6d628327a9.bindPopup(popup_62052e93c47a0d69e258ce07fb78ee98)
+        ;
+
+        
+    
+    
+                marker_3a56a6f619086c9fbca20f6d628327a9.setIcon(icon_29265d42189beb2b9dfc5da35b198ac7);
+            
+    
+            var marker_bf342ef6eeb429199aac125924ffe4c6 = L.marker(
+                [22.0561, 120.7275],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_b56965312b752350076ad7c3272d788d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f21d6161ddacb88ecc227a22203e8e9d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_12bcfcbf4d509ce09a5a7f49b1a06aa0 = $(`<div id="html_12bcfcbf4d509ce09a5a7f49b1a06aa0" style="width: 100.0%; height: 100.0%;">         <b>屏東縣立車城國小保力分校</b><br>         類型: indoor<br>         最近測站: 屏東<br>         測站AQI: 52<br>         距離: 54.6 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_f21d6161ddacb88ecc227a22203e8e9d.setContent(html_12bcfcbf4d509ce09a5a7f49b1a06aa0);
+            
+        
+
+        marker_bf342ef6eeb429199aac125924ffe4c6.bindPopup(popup_f21d6161ddacb88ecc227a22203e8e9d)
+        ;
+
+        
+    
+    
+                marker_bf342ef6eeb429199aac125924ffe4c6.setIcon(icon_b56965312b752350076ad7c3272d788d);
+            
+    
+            var marker_d7bdcb56614bdc8d09f573b65b29d5f8 = L.marker(
+                [22.0567, 120.7118],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_3ac6134e7ec4cb68fea43873b53e1de7 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_beea9f6352ad0872f843a2ce95d68fad = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7cd147b0f432f4e2e0644c1b881e1061 = $(`<div id="html_7cd147b0f432f4e2e0644c1b881e1061" style="width: 100.0%; height: 100.0%;">         <b>屏東縣立車城國小射寮分校</b><br>         類型: indoor<br>         最近測站: 屏東<br>         測站AQI: 52<br>         距離: 53.9 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_beea9f6352ad0872f843a2ce95d68fad.setContent(html_7cd147b0f432f4e2e0644c1b881e1061);
+            
+        
+
+        marker_d7bdcb56614bdc8d09f573b65b29d5f8.bindPopup(popup_beea9f6352ad0872f843a2ce95d68fad)
+        ;
+
+        
+    
+    
+                marker_d7bdcb56614bdc8d09f573b65b29d5f8.setIcon(icon_3ac6134e7ec4cb68fea43873b53e1de7);
+            
+    
+            var marker_d6f97514668b7b1b820842af6e23e276 = L.marker(
+                [22.0729, 120.7165],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_88b7016048d907929d99a508f02f710d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_123c6548ee5e2894290b246ebff11d8b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_232c84e4e0a66f713bb6ace23f70dfed = $(`<div id="html_232c84e4e0a66f713bb6ace23f70dfed" style="width: 100.0%; height: 100.0%;">         <b>屏東縣立車城國中</b><br>         類型: indoor<br>         最近測站: 屏東<br>         測站AQI: 52<br>         距離: 52.5 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_123c6548ee5e2894290b246ebff11d8b.setContent(html_232c84e4e0a66f713bb6ace23f70dfed);
+            
+        
+
+        marker_d6f97514668b7b1b820842af6e23e276.bindPopup(popup_123c6548ee5e2894290b246ebff11d8b)
+        ;
+
+        
+    
+    
+                marker_d6f97514668b7b1b820842af6e23e276.setIcon(icon_88b7016048d907929d99a508f02f710d);
+            
+    
+            var marker_b7ab94cb2394fe5cdf011c994e4c3968 = L.marker(
+                [22.0731, 120.8139],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_2abc6925a51573c9e05726788d25e7f5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0c1bafdb573f85bc80a6efa3120bdb12 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_be6b3ab6e2c71aa554a3cb30d8ef6fad = $(`<div id="html_be6b3ab6e2c71aa554a3cb30d8ef6fad" style="width: 100.0%; height: 100.0%;">         <b>高士國小牡林分校</b><br>         類型: indoor<br>         最近測站: 屏東<br>         測站AQI: 52<br>         距離: 57.4 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_0c1bafdb573f85bc80a6efa3120bdb12.setContent(html_be6b3ab6e2c71aa554a3cb30d8ef6fad);
+            
+        
+
+        marker_b7ab94cb2394fe5cdf011c994e4c3968.bindPopup(popup_0c1bafdb573f85bc80a6efa3120bdb12)
+        ;
+
+        
+    
+    
+                marker_b7ab94cb2394fe5cdf011c994e4c3968.setIcon(icon_2abc6925a51573c9e05726788d25e7f5);
+            
+    
+            var marker_6f4e7b6fd234c34930c9b42f41096877 = L.marker(
+                [22.0742, 120.8258],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_78605c9a44f7c66dbe43f286c8137231 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "question-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f9bedf6e92de103061606a25b4535e78 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_cefaca7597da451ae273b5dc35ecae91 = $(`<div id="html_cefaca7597da451ae273b5dc35ecae91" style="width: 100.0%; height: 100.0%;">         <b>長樂村長壽俱樂部</b><br>         類型: unknown<br>         最近測站: 屏東<br>         測站AQI: 52<br>         距離: 58.0 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_f9bedf6e92de103061606a25b4535e78.setContent(html_cefaca7597da451ae273b5dc35ecae91);
+            
+        
+
+        marker_6f4e7b6fd234c34930c9b42f41096877.bindPopup(popup_f9bedf6e92de103061606a25b4535e78)
+        ;
+
+        
+    
+    
+                marker_6f4e7b6fd234c34930c9b42f41096877.setIcon(icon_78605c9a44f7c66dbe43f286c8137231);
+            
+    
+            var marker_e68b0e153fc12ba6be820658c4a0f15e = L.marker(
+                [22.0749, 120.7146],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_6bf779eaaea4220cb9b8579bc9824fd6 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_950b6f10c2eb96dd3053ed27d428f595 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_415e6d1ac401b00011f7daae3645acfc = $(`<div id="html_415e6d1ac401b00011f7daae3645acfc" style="width: 100.0%; height: 100.0%;">         <b>屏東縣立車城國小</b><br>         類型: indoor<br>         最近測站: 屏東<br>         測站AQI: 52<br>         距離: 52.2 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_950b6f10c2eb96dd3053ed27d428f595.setContent(html_415e6d1ac401b00011f7daae3645acfc);
+            
+        
+
+        marker_e68b0e153fc12ba6be820658c4a0f15e.bindPopup(popup_950b6f10c2eb96dd3053ed27d428f595)
+        ;
+
+        
+    
+    
+                marker_e68b0e153fc12ba6be820658c4a0f15e.setIcon(icon_6bf779eaaea4220cb9b8579bc9824fd6);
+            
+    
+            var marker_ec0e6b0ceed8c3315a8a922a2a9370d6 = L.marker(
+                [22.0755, 120.8286],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_55fafbf4ea2632e1e2206075c5769752 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9197c17c843064cd3faa8657c8849fe5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_26685f7f1fc17a6ba4a9936dbb112926 = $(`<div id="html_26685f7f1fc17a6ba4a9936dbb112926" style="width: 100.0%; height: 100.0%;">         <b>長樂國小</b><br>         類型: indoor<br>         最近測站: 屏東<br>         測站AQI: 52<br>         距離: 58.1 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_9197c17c843064cd3faa8657c8849fe5.setContent(html_26685f7f1fc17a6ba4a9936dbb112926);
+            
+        
+
+        marker_ec0e6b0ceed8c3315a8a922a2a9370d6.bindPopup(popup_9197c17c843064cd3faa8657c8849fe5)
+        ;
+
+        
+    
+    
+                marker_ec0e6b0ceed8c3315a8a922a2a9370d6.setIcon(icon_55fafbf4ea2632e1e2206075c5769752);
+            
+    
+            var marker_7e3643799c7ba367dcdf7065d74c5700 = L.marker(
+                [22.0766, 120.7119],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_cf467ad8c4701fc7a3e1704ee10481c4 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b65f2a235d58f0ce440a332d253ca8f0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f9c878c7e1d0ea129e942a86b0d55be0 = $(`<div id="html_f9c878c7e1d0ea129e942a86b0d55be0" style="width: 100.0%; height: 100.0%;">         <b>車城福安宮香客大樓</b><br>         類型: indoor<br>         最近測站: 屏東<br>         測站AQI: 52<br>         距離: 51.9 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_b65f2a235d58f0ce440a332d253ca8f0.setContent(html_f9c878c7e1d0ea129e942a86b0d55be0);
+            
+        
+
+        marker_7e3643799c7ba367dcdf7065d74c5700.bindPopup(popup_b65f2a235d58f0ce440a332d253ca8f0)
+        ;
+
+        
+    
+    
+                marker_7e3643799c7ba367dcdf7065d74c5700.setIcon(icon_cf467ad8c4701fc7a3e1704ee10481c4);
+            
+    
+            var marker_0787efb5c0162ce0529c86c3419b62ec = L.marker(
+                [22.0792, 121.5286],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_0d88e19e978ecb1a7a3b86dba5b83f6a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_fd42a2eba21e02b543cd5d37af6bb72a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4ef47015ee074c2f1b19cb181d5d13a9 = $(`<div id="html_4ef47015ee074c2f1b19cb181d5d13a9" style="width: 100.0%; height: 100.0%;">         <b>朗島國小</b><br>         類型: indoor<br>         最近測站: 台東<br>         測站AQI: 40<br>         距離: 91.5 km<br>         風險等級: Low Risk         </div>`)[0];
+                popup_fd42a2eba21e02b543cd5d37af6bb72a.setContent(html_4ef47015ee074c2f1b19cb181d5d13a9);
+            
+        
+
+        marker_0787efb5c0162ce0529c86c3419b62ec.bindPopup(popup_fd42a2eba21e02b543cd5d37af6bb72a)
+        ;
+
+        
+    
+    
+                marker_0787efb5c0162ce0529c86c3419b62ec.setIcon(icon_0d88e19e978ecb1a7a3b86dba5b83f6a);
+            
+    
+            var marker_d4c5d03d80fbe9bd725e61d4a36653bf = L.marker(
+                [22.096, 120.7487],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_afdc9efa4e8a957ed06a640373265e46 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b84209bbb23b90cc26bf0113838d1239 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_64b76a0fa23fd3ce541d849cd88c0ff2 = $(`<div id="html_64b76a0fa23fd3ce541d849cd88c0ff2" style="width: 100.0%; height: 100.0%;">         <b>屏東縣立車城國小溫泉分校</b><br>         類型: indoor<br>         最近測站: 屏東<br>         測站AQI: 52<br>         距離: 51.7 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_b84209bbb23b90cc26bf0113838d1239.setContent(html_64b76a0fa23fd3ce541d849cd88c0ff2);
+            
+        
+
+        marker_d4c5d03d80fbe9bd725e61d4a36653bf.bindPopup(popup_b84209bbb23b90cc26bf0113838d1239)
+        ;
+
+        
+    
+    
+                marker_d4c5d03d80fbe9bd725e61d4a36653bf.setIcon(icon_afdc9efa4e8a957ed06a640373265e46);
+            
+    
+            var marker_d1f8652f263ff07899120c7e2cc80712 = L.marker(
+                [22.111079, 120.87378],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_85ce086fe5611769084ef726e3c304e1 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_17c5fc861cafb03faca4a6800c008f7e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3d742244578a6e07704dae1bf6c8eb21 = $(`<div id="html_3d742244578a6e07704dae1bf6c8eb21" style="width: 100.0%; height: 100.0%;">         <b>九棚永久屋大愛基地活動中心</b><br>         類型: indoor<br>         最近測站: 屏東<br>         測站AQI: 52<br>         距離: 57.9 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_17c5fc861cafb03faca4a6800c008f7e.setContent(html_3d742244578a6e07704dae1bf6c8eb21);
+            
+        
+
+        marker_d1f8652f263ff07899120c7e2cc80712.bindPopup(popup_17c5fc861cafb03faca4a6800c008f7e)
+        ;
+
+        
+    
+    
+                marker_d1f8652f263ff07899120c7e2cc80712.setIcon(icon_85ce086fe5611769084ef726e3c304e1);
+            
+    
+            var marker_817fb607fcac45a1304bce0b1042099a = L.marker(
+                [22.1248, 120.847],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_aeaa2a3d4bd835044162ec138de20a0a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8adf3f13b0cb0a3cc257fd9fa30ba9a8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5c4c37944aa196626eaa728c07ca169a = $(`<div id="html_5c4c37944aa196626eaa728c07ca169a" style="width: 100.0%; height: 100.0%;">         <b>高士國小</b><br>         類型: indoor<br>         最近測站: 屏東<br>         測站AQI: 52<br>         距離: 54.9 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_8adf3f13b0cb0a3cc257fd9fa30ba9a8.setContent(html_5c4c37944aa196626eaa728c07ca169a);
+            
+        
+
+        marker_817fb607fcac45a1304bce0b1042099a.bindPopup(popup_8adf3f13b0cb0a3cc257fd9fa30ba9a8)
+        ;
+
+        
+    
+    
+                marker_817fb607fcac45a1304bce0b1042099a.setIcon(icon_aeaa2a3d4bd835044162ec138de20a0a);
+            
+    
+            var marker_235cd652e47e7f29cbb23ee0c4899684 = L.marker(
+                [22.1254, 120.774],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_d1975bc7e8aab0d0b05f2f06505fcaa5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_572ce26d191c18f33d206b66ee0833f4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5b9734c0558b9761e59ed757dbf279ee = $(`<div id="html_5b9734c0558b9761e59ed757dbf279ee" style="width: 100.0%; height: 100.0%;">         <b>石門村活動中心</b><br>         類型: indoor<br>         最近測站: 屏東<br>         測站AQI: 52<br>         距離: 50.3 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_572ce26d191c18f33d206b66ee0833f4.setContent(html_5b9734c0558b9761e59ed757dbf279ee);
+            
+        
+
+        marker_235cd652e47e7f29cbb23ee0c4899684.bindPopup(popup_572ce26d191c18f33d206b66ee0833f4)
+        ;
+
+        
+    
+    
+                marker_235cd652e47e7f29cbb23ee0c4899684.setIcon(icon_d1975bc7e8aab0d0b05f2f06505fcaa5);
+            
+    
+            var marker_902a6d36e5fa0b30f290ef2c8ba27bb3 = L.marker(
+                [22.1334, 120.8815],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_d6e02f89af5a89dfbd7f0243193bee26 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_945a551ac18fceb75ab433c8ba89f63f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4a973ec91fb83da15b9347960078b84c = $(`<div id="html_4a973ec91fb83da15b9347960078b84c" style="width: 100.0%; height: 100.0%;">         <b>港仔活動中心</b><br>         類型: indoor<br>         最近測站: 屏東<br>         測站AQI: 52<br>         距離: 56.6 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_945a551ac18fceb75ab433c8ba89f63f.setContent(html_4a973ec91fb83da15b9347960078b84c);
+            
+        
+
+        marker_902a6d36e5fa0b30f290ef2c8ba27bb3.bindPopup(popup_945a551ac18fceb75ab433c8ba89f63f)
+        ;
+
+        
+    
+    
+                marker_902a6d36e5fa0b30f290ef2c8ba27bb3.setIcon(icon_d6e02f89af5a89dfbd7f0243193bee26);
+            
+    
+            var marker_fab95ff75ffda6850367eac35cf36360 = L.marker(
+                [22.1454, 120.7012],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_d58feffb350f0c0d1f523a3f8390b552 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ea15023f1baf1e646748ee72d921931a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d43ef2fcfe5c2d16d88e1259d268e20f = $(`<div id="html_d43ef2fcfe5c2d16d88e1259d268e20f" style="width: 100.0%; height: 100.0%;">         <b>竹坑活動中心</b><br>         類型: indoor<br>         最近測站: 屏東<br>         測站AQI: 52<br>         距離: 44.5 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_ea15023f1baf1e646748ee72d921931a.setContent(html_d43ef2fcfe5c2d16d88e1259d268e20f);
+            
+        
+
+        marker_fab95ff75ffda6850367eac35cf36360.bindPopup(popup_ea15023f1baf1e646748ee72d921931a)
+        ;
+
+        
+    
+    
+                marker_fab95ff75ffda6850367eac35cf36360.setIcon(icon_d58feffb350f0c0d1f523a3f8390b552);
+            
+    
+            var marker_65f5a277b7a83d7da92c9beffc6ab6f8 = L.marker(
+                [22.1766, 120.8377],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_65898d55cdb2e4f2b523c85d47d28b04 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3df3e05954978de68529d8729da1f086 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e7df706e28cbafa7a1c7a49cae0f4d98 = $(`<div id="html_e7df706e28cbafa7a1c7a49cae0f4d98" style="width: 100.0%; height: 100.0%;">         <b>牡丹國小</b><br>         類型: indoor<br>         最近測站: 屏東<br>         測站AQI: 52<br>         距離: 50.0 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_3df3e05954978de68529d8729da1f086.setContent(html_e7df706e28cbafa7a1c7a49cae0f4d98);
+            
+        
+
+        marker_65f5a277b7a83d7da92c9beffc6ab6f8.bindPopup(popup_3df3e05954978de68529d8729da1f086)
+        ;
+
+        
+    
+    
+                marker_65f5a277b7a83d7da92c9beffc6ab6f8.setIcon(icon_65898d55cdb2e4f2b523c85d47d28b04);
+            
+    
+            var marker_8e74d1c84472099666731d5ebf1a537d = L.marker(
+                [22.1902, 120.6922],
+                {
+}
+            ).addTo(feature_group_15d2f1f56728a1d3c77e17b5dc259f34);
+        
+    
+            var icon_3c5b94e214df1eed180c5d59f543e0c6 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "question-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b12e5904432b8caf3e0177a9a622849d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b194379a3e11f75fa0ba36635aa03043 = $(`<div id="html_b194379a3e11f75fa0ba36635aa03043" style="width: 100.0%; height: 100.0%;">         <b>楓港國民小學</b><br>         類型: unknown<br>         最近測站: 屏東<br>         測站AQI: 52<br>         距離: 39.7 km<br>         風險等級: Moderate         </div>`)[0];
+                popup_b12e5904432b8caf3e0177a9a622849d.setContent(html_b194379a3e11f75fa0ba36635aa03043);
+            
+        
+
+        marker_8e74d1c84472099666731d5ebf1a537d.bindPopup(popup_b12e5904432b8caf3e0177a9a622849d)
+        ;
+
+        
+    
+    
+                marker_8e74d1c84472099666731d5ebf1a537d.setIcon(icon_3c5b94e214df1eed180c5d59f543e0c6);
+            
+    
+            feature_group_15d2f1f56728a1d3c77e17b5dc259f34.addTo(map_a8f960833ffbb30c3af6b2ba9e39859a);
+        
+    
+            var layer_control_e43c6d35af7aa1e25cb28baeaa8517dc_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_0ffee0dcfeb8d0269c03fea26a61a529,
+                },
+                overlays :  {
+                    "AQI \u6e2c\u7ad9" : feature_group_c8a01a44151dcfe59b391608b5d45123,
+                    "\u907f\u96e3\u6240 (\u524d100\u500b)" : feature_group_15d2f1f56728a1d3c77e17b5dc259f34,
+                },
+            };
+            let layer_control_e43c6d35af7aa1e25cb28baeaa8517dc = L.control.layers(
+                layer_control_e43c6d35af7aa1e25cb28baeaa8517dc_layers.base_layers,
+                layer_control_e43c6d35af7aa1e25cb28baeaa8517dc_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_a8f960833ffbb30c3af6b2ba9e39859a);
+
+        
+</script>
+</html>

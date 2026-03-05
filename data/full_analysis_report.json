@@ -1,0 +1,73 @@
+{
+  "shelter_count": 5888,
+  "aqi_stations": 15,
+  "risk_assessment": {
+    "high_risk_count": 0,
+    "warning_count": 108,
+    "moderate_count": 4030,
+    "low_risk_count": 1750,
+    "unknown_count": 0
+  },
+  "spatial_audit": {
+    "coordinate_system_check": {
+      "total_points": 5888,
+      "wgs84_points": 5888,
+      "twd97_points": 0,
+      "invalid_points": 0,
+      "coordinate_system": "WGS84",
+      "mixed_systems": false,
+      "recommendations": []
+    },
+    "outlier_detection": {
+      "total_points": 5888,
+      "outlier_count": 0,
+      "outlier_percentage": 0.0,
+      "outlier_indices": [],
+      "longitude_outliers": "0",
+      "latitude_outliers": "0",
+      "recommendations": []
+    },
+    "data_quality_summary": {
+      "total_records": 5888,
+      "valid_coordinates": "5888",
+      "missing_coordinates": "0",
+      "coordinate_completeness": 100.0,
+      "missing_values_by_column": {
+        "序號": 0,
+        "縣市及鄉鎮市區": 0,
+        "村里": 206,
+        "避難收容處所地址": 3,
+        "經度": 0,
+        "緯度": 0,
+        "避難收容處所名稱": 0,
+        "預計收容村里": 0,
+        "預計收容人數": 0,
+        "適用災害類別": 171,
+        "管理人姓名": 0,
+        "管理人電話": 0,
+        "室內": 0,
+        "室外": 0,
+        "適合避難弱者安置": 0
+      },
+      "missing_percentage_by_column": {
+        "序號": 0.0,
+        "縣市及鄉鎮市區": 0.0,
+        "村里": 3.498641304347826,
+        "避難收容處所地址": 0.050951086956521736,
+        "經度": 0.0,
+        "緯度": 0.0,
+        "避難收容處所名稱": 0.0,
+        "預計收容村里": 0.0,
+        "預計收容人數": 0.0,
+        "適用災害類別": 2.9042119565217392,
+        "管理人姓名": 0.0,
+        "管理人電話": 0.0,
+        "室內": 0.0,
+        "室外": 0.0,
+        "適合避難弱者安置": 0.0
+      },
+      "data_quality_score": 100.0
+    }
+  },
+  "semantic_analysis": {}
+}
