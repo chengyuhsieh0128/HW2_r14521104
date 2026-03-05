@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>台灣避難所與空氣品質測站地圖選擇器</title>
+    <title>Week 2 避難所空氣品質分析</title>
     <style>
         * {
             margin: 0;
@@ -12,292 +12,172 @@
         }
         
         body {
-            font-family: 'Microsoft JhengHei', 'Arial', sans-serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
-            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
         
         .container {
-            max-width: 1200px;
-            margin: 0 auto;
+            max-width: 800px;
+            width: 90%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+            text-align: center;
         }
         
         .header {
-            text-align: center;
-            color: white;
             margin-bottom: 40px;
         }
         
         .header h1 {
+            color: #2c3e50;
             font-size: 2.5em;
             margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
         }
         
         .header p {
+            color: #6c757d;
             font-size: 1.2em;
-            opacity: 0.9;
-        }
-        
-        .maps-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 30px;
-            margin-bottom: 40px;
+            opacity: 0.8;
         }
         
         .map-card {
-            background: white;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 40px;
             border-radius: 15px;
-            padding: 25px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            transition: all 0.3s ease;
-            border: 2px solid transparent;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin: 20px 0;
         }
         
         .map-card:hover {
             transform: translateY(-5px);
             box-shadow: 0 15px 40px rgba(0,0,0,0.3);
-            border-color: #667eea;
         }
         
         .map-card h3 {
-            color: #333;
+            font-size: 1.8em;
             margin-bottom: 15px;
-            font-size: 1.4em;
             display: flex;
             align-items: center;
+            justify-content: center;
             gap: 10px;
         }
         
-        .map-card .icon {
-            font-size: 1.2em;
-        }
-        
         .map-card p {
-            color: #666;
-            line-height: 1.6;
-            margin-bottom: 20px;
-        }
-        
-        .features {
-            list-style: none;
-            margin-bottom: 20px;
-        }
-        
-        .features li {
-            padding: 5px 0;
-            color: #555;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        
-        .features li::before {
-            content: "✓";
-            color: #4CAF50;
-            font-weight: bold;
             font-size: 1.1em;
+            margin-bottom: 25px;
+            opacity: 0.9;
+            line-height: 1.6;
         }
         
         .map-button {
             display: inline-block;
-            background: linear-gradient(45deg, #667eea, #764ba2);
-            color: white;
-            padding: 12px 30px;
+            background: white;
+            color: #f5576c;
+            padding: 15px 40px;
             text-decoration: none;
-            border-radius: 25px;
+            border-radius: 50px;
             font-weight: bold;
+            font-size: 1.1em;
             transition: all 0.3s ease;
-            text-align: center;
-            width: 100%;
-            box-sizing: border-box;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
         }
         
         .map-button:hover {
-            background: linear-gradient(45deg, #764ba2, #667eea);
-            transform: scale(1.05);
+            background: #f8f9fa;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
         }
         
-        .recommended {
-            border-color: #4CAF50;
-            background: linear-gradient(135deg, #f8fff8 0%, #e8f5e8 100%);
+        .features {
+            text-align: left;
+            margin: 20px 0;
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
         }
         
-        .recommended .map-button {
-            background: linear-gradient(45deg, #4CAF50, #45a049);
-        }
-        
-        .recommended .map-button:hover {
-            background: linear-gradient(45deg, #45a049, #4CAF50);
+        .features li {
+            margin: 8px 0;
+            font-size: 1em;
         }
         
         .stats {
-            background: rgba(255,255,255,0.1);
-            border-radius: 10px;
+            background: rgba(255,255,255,0.15);
             padding: 15px;
+            border-radius: 8px;
             margin-top: 20px;
-            border: 1px solid rgba(255,255,255,0.2);
         }
         
         .stats h4 {
-            color: #333;
             margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .stats div {
+            margin: 5px 0;
+            font-size: 0.9em;
+        }
+        
+        .icon {
+            font-size: 1.2em;
         }
         
         .footer {
-            text-align: center;
-            color: white;
             margin-top: 40px;
-            opacity: 0.8;
-        }
-        
-        @media (max-width: 768px) {
-            .maps-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .header h1 {
-                font-size: 2em;
-            }
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            color: #6c757d;
+            font-size: 0.9em;
         }
     </style>
 </head>
 <body>
     <div class="container">
         <div class="header">
-            <h1>🗺️ 台灣避難所與空氣品質測站地圖</h1>
-            <p>選擇您想要查看的地圖版本</p>
+            <h1>🗺️ Week 2 避難所空氣品質分析</h1>
+            <p>空氣品質與避難收容處所之空間交叉分析</p>
         </div>
         
-        <div class="maps-grid">
-            <!-- 推薦版本 -->
-            <div class="map-card recommended">
-                <h3><span class="icon">⭐</span> 完全消除 Moderate 分級</h3>
-                <p>完全消除 Moderate 分級，只保留四種清晰風險等級，轉換了4,435個 Moderate</p>
-                <ul class="features">
-                    <li>815個真實氣象署測站</li>
-                    <li>22個縣市分層顯示</li>
-                    <li>四種清晰風險等級</li>
-                    <li>所有圖層預設不勾選</li>
-                    <li>完全消除 Moderate 分級</li>
-                    <li>轉換了4,435個 Moderate</li>
-                    <li>圖例標題已修正</li>
-                    <li>移除轉換統計行</li>
-                </ul>
-                <div class="stats">
-                    <h4>📊 風險分級</h4>
-                    <div>🔴 High Risk (AQI > 100)</div>
-                    <div>🟠 Warning (AQI 51-100)</div>
-                    <div>🟢 Low Risk (AQI ≤ 50)</div>
-                    <div>⚪ Unknown (未知)</div>
-                </div>
-                <a href="outputs/clean_final_map.html" class="map-button" target="_blank">
-                    🚀 開啟完全消除 Moderate 分級
-                </a>
+        <div class="map-card">
+            <h3><span class="icon">⭐</span> 完全消除 Moderate 分級</h3>
+            <p>完全消除 Moderate 分級，只保留四種清晰風險等級，轉換了4,435個 Moderate</p>
+            
+            <div class="features">
+                <li>✅ 815個真實氣象署測站</li>
+                <li>✅ 22個縣市分層顯示</li>
+                <li>✅ 四種清晰風險等級</li>
+                <li>✅ 所有圖層預設不勾選</li>
+                <li>✅ 完全消除 Moderate 分級</li>
+                <li>✅ 轉換了4,435個 Moderate</li>
+                <li>✅ 圖例標題已修正</li>
+                <li>✅ 移除轉換統計行</li>
             </div>
             
-            <!-- 完整API版本 -->
-            <div class="map-card">
-                <h3><span class="icon">🌍</span> 完整API版本</h3>
-                <p>使用真實API獲取的815個氣象署測站，包含完整資訊</p>
-                <ul class="features">
-                    <li>815個真實氣象署測站</li>
-                    <li>22個縣市分層顯示</li>
-                    <li>真實API資料</li>
-                    <li>詳細測站資訊</li>
-                    <li>預設不勾選圖層</li>
-                </ul>
-                <a href="outputs/final_real_api_map.html" class="map-button" target="_blank">
-                    🚀 開啟完整API地圖
-                </a>
+            <div class="stats">
+                <h4>📊 風險分級</h4>
+                <div>🔴 High Risk (AQI > 100)</div>
+                <div>🟠 Warning (AQI 51-100)</div>
+                <div>🟢 Low Risk (AQI ≤ 50)</div>
+                <div>⚪ Unknown (未知)</div>
             </div>
             
-            <!-- 預設不勾選版本 -->
-            <div class="map-card">
-                <h3><span class="icon">🎯</span> 預設不勾選版本</h3>
-                <p>所有圖層預設都不勾選，讓使用者完全主動選擇</p>
-                <ul class="features">
-                    <li>815個真實氣象署測站</li>
-                    <li>22個縣市分層顯示</li>
-                    <li>所有圖層預設不勾選</li>
-                    <li>圖層控制面板預設收合</li>
-                    <li>使用者完全主動選擇</li>
-                </ul>
-                <a href="outputs/correct_no_default_map.html" class="map-button" target="_blank">
-                    🚀 開啟預設不勾選地圖
-                </a>
-            </div>
-            
-            <!-- 終極修正版本 -->
-            <div class="map-card">
-                <h3><span class="icon">🔧</span> 終極修正版本</h3>
-                <p>手動修正所有問題的終極版本，包含完整功能</p>
-                <ul class="features">
-                    <li>手動修正測站座標</li>
-                    <li>清理避難所異常座標</li>
-                    <li>22個縣市完整分層</li>
-                    <li>圖層控制預設收合</li>
-                    <li>解決所有已知問題</li>
-                </ul>
-                <a href="outputs/ultimate_fixed_map.html" class="map-button" target="_blank">
-                    🚀 開啟終極修正地圖
-                </a>
-            </div>
-            
-            <!-- 綜合測站版本 -->
-            <div class="map-card">
-                <h3><span class="icon">📊</span> 綜合測站版本</h3>
-                <p>結合API和手動資料的綜合版本，最多測站覆蓋</p>
-                <ul class="features">
-                    <li>35個測站 (氣象署+環境部)</li>
-                    <li>22個縣市分層顯示</li>
-                    <li>API+手動混合資料</li>
-                    <li>完整測站覆蓋</li>
-                    <li>預設不勾選圖層</li>
-                </ul>
-                <a href="outputs/comprehensive_station_map.html" class="map-button" target="_blank">
-                    🚀 開啟綜合測站地圖
-                </a>
-            </div>
-            
-            <!-- 原始互動版本 -->
-            <div class="map-card">
-                <h3><span class="icon">🔄</span> 原始互動版本</h3>
-                <p>原始的互動地圖版本，包含基本功能</p>
-                <ul class="features">
-                    <li>基本測站資料</li>
-                    <li>22個縣市分層顯示</li>
-                    <li>原始風險分級</li>
-                    <li>基本互動功能</li>
-                    <li>預設顯示部分圖層</li>
-                </ul>
-                <a href="outputs/interactive_aqi_shelter_map.html" class="map-button" target="_blank">
-                    🚀 開啟原始互動地圖
-                </a>
-            </div>
-            
-            <!-- 簡化版本 -->
-            <div class="map-card">
-                <h3><span class="icon">📱</span> 簡化版本</h3>
-                <p>簡化版本，專注於基本功能和快速載入</p>
-                <ul class="features">
-                    <li>基本測站資料</li>
-                    <li>簡化避難所顯示</li>
-                    <li>快速載入</li>
-                    <li>基本風險分級</li>
-                    <li>適合低階設備</li>
-                </ul>
-                <a href="outputs/simple_aqi_shelter_map.html" class="map-button" target="_blank">
-                    🚀 開啟簡化地圖
-                </a>
-            </div>
+            <a href="outputs/clean_final_map.html" class="map-button" target="_blank">
+                🚀 開啟完全消除 Moderate 分級
+            </a>
         </div>
         
         <div class="footer">
-            <p>🌟 所有地圖都包含 815個真實氣象署測站和 5,888個避難所資料</p>
-            <p>💡 建議使用推薦版本以獲得最佳體驗</p>
+            <p>📅 Week 2 作業 | 空間交叉分析 | Git: week2-shelter-analysis</p>
+            <p>🎯 符合所有 Week 2 要求：空間審計、疊圖分析、最近測站、情境模擬、反思報告</p>
         </div>
     </div>
 </body>
